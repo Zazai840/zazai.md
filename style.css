@@ -183,6 +183,17 @@ svg.flow text,svg.dots text{font-family:"Bricolage",system-ui,sans-serif;font-we
 .ch.space .stk{justify-content:flex-start}
 .hl .w{white-space:nowrap}
 
+/* Hero: huge type over the amber sun from the mark. The sun drifts down-left as the hero scrolls (--p).
+   Blend modes keep the text readable on the amber: multiply on Paper; on Ink, amber text in difference mode turns near-black over the sun. */
+.hero .stk{isolation:isolate;overflow:hidden}
+.sun{position:absolute;z-index:-1;width:min(78vw,520px);aspect-ratio:1;border-radius:50%;background:#ffb703;right:-8vw;top:calc(12% + var(--p,0)*18%);transform:translateX(calc(var(--p,0)*-14vw))}
+.hero .hl{max-width:none;font-size:clamp(46px,14vw,132px);line-height:.98;letter-spacing:-.04em;font-weight:700;mix-blend-mode:multiply;color:#0e1a2b}
+:root[data-theme="ink"] .hero .hl{mix-blend-mode:difference;color:#ffb703}
+.hero .hl .ser{color:inherit}
+.hero .sub{color:var(--fg)}
+@media (min-width:768px){.hero .hl{font-size:clamp(72px,11vw,132px)}}
+@media (prefers-reduced-motion:reduce){.sun{transform:none;top:12%}}
+
 /* Back / Next dock: step one chapter at a time without scrolling by hand. */
 .dock{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:flex;gap:8px;transition:color .3s}
 .dock.space{--bg:#0b1f3f;--fg:#eef2f7;--mute:#a9b9d0;--dot:#8fa0b8}
