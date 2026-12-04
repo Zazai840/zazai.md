@@ -98,7 +98,7 @@ svg.flow text,svg.dots text{font-family:"Mono",ui-monospace,monospace}
 .stamp.on{opacity:1;transform:scale(1) rotate(-4deg)}
 .stamp:nth-child(2).on{transform:scale(1) rotate(3deg)}
 
-/* chapter 06 */
+/* night chapters: 06 and 11 */
 .ch.space{--bg:#0b1f3f;--fg:#eef2f7;--mute:#a9b9d0;--line:#2c4468;--card:#14284a;--acc:#ffb703;--acct:#ffb703;--on:#0e1a2b;--dim:rgba(238,242,247,.16);color:var(--fg);background:linear-gradient(180deg,var(--page) 0,#0b1f3f 160px,#0b1f3f calc(100% - 160px),var(--page) 100%)}
 .ch.space .stk>*:not(.sky){position:relative;z-index:1}
 .sky{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}

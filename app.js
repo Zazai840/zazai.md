@@ -232,6 +232,8 @@
   });
   paintTheme();
 
+  var PIN = { fde: fdeFrame, open: openFrame, noszn: noszFrame };
+
   // ---- scroll loop
   var cur = 0, ticking = false;
   function measure() {
@@ -245,27 +247,21 @@
     prog.style.width = (max > 0 ? st / max * 100 : 0) + '%';
     var heroOn = st > secs[0].offsetHeight - vh * .5;
     tophire.classList.toggle('on', heroOn); tophire.tabIndex = heroOn ? 0 : -1;
-    var c = 0;
+    var c = 0, u = 0;
     secs.forEach(function (sec, i) {
       var top = tops[i], h = sec.offsetHeight;
       if (st + vh * .5 >= top) c = i;
+      if (st + 64 >= top) u = i; // the chapter under the 64 px top bar
       var p = cl((st - top + vh * .55) / (h - vh * .45));
       var near = st + vh > top - 40 && st < top + h + 40;
       if (!near) return;
       var k = sec.getAttribute('data-k');
-      if (k === 'fde') {
-        // Chapter 10 pins for its whole height, so its own progress runs from top to release.
-        var pf = cl((st - top) / (h - vh));
-        fdeFrame(pf);
+      if (sec.hasAttribute('data-pin')) {
+        // Pinned chapters (10, 11, 12) run their own progress from top to release; their
+        // headline words light on the way in, before the chapter pins.
+        PIN[k](cl((st - top) / (h - vh)));
         var wr = cl((st - top + vh * .6) / (vh * .6 + (h - vh) * .1));
         sec._words.forEach(function (w, n) { w.classList.toggle('on', RM || wr > n / sec._words.length + .02); });
-        return;
-      }
-      if (sec.hasAttribute('data-pin')) {
-        // Pinned chapters run their own progress from top to release, like chapter 10.
-        var pp = cl((st - top) / (h - vh));
-        (k === 'open' ? openFrame : noszFrame)(pp);
-        sec._words.forEach(function (w, n) { w.classList.toggle('on', RM || pp > n / sec._words.length * .22 + .01); });
         return;
       }
       var pv = RM ? 1 : p;
@@ -326,7 +322,7 @@
       if (k === 'paper') { var q5 = cl((pv - .1) / .5); wave('w1', 0, q5); wave('w2', 2.094, q5); wave('w3', 4.189, q5); }
     });
     cur = c;
-    var ck = secs[c].getAttribute('data-k');
+    var ck = secs[u].getAttribute('data-k');
     topbar.classList.toggle('space', ck === 'degree' || ck === 'open');
     railBtns.forEach(function (b, i) { b.classList.toggle('on', i === c); if (i === c) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     countEl.textContent = (c < 10 ? '0' : '') + c + ' / ' + (secs.length - 1);
