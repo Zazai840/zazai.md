@@ -3,7 +3,7 @@
   var NS = 'http://www.w3.org/2000/svg';
   var rmq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var RM = rmq.matches;
-  var secs = [].slice.call(document.querySelectorAll('.ch'));
+  var secs = [].slice.call(document.querySelectorAll('.ch')), cur = 0;
   var prog = document.getElementById('prog'), topbar = document.querySelector('.top');
   var tophire = document.getElementById('tophire'), countEl = document.getElementById('count');
   var rail = document.getElementById('rail');
@@ -38,11 +38,23 @@
   secs.forEach(function (sec, i) {
     var b = document.createElement('button');
     var tag = sec.querySelector('.tag');
-    b.setAttribute('aria-label', tag ? tag.textContent.replace('##', '').trim() : 'End');
+    var name = tag ? tag.textContent.replace('##', '').trim().replace(/^(\d+)/, '$1 ') : 'End';
+    b.setAttribute('aria-label', name); b.setAttribute('data-label', name);
     b.onclick = function () { window.scrollTo(0, tops[i] + (i ? 120 : 0)); };
     rail.appendChild(b);
   });
   var railBtns = [].slice.call(rail.querySelectorAll('button'));
+
+  // Segmented progress strip (one segment per chapter) and the Back / Next dock.
+  secs.forEach(function () { prog.appendChild(document.createElement('i')); });
+  var segs = [].slice.call(prog.children), dock = document.getElementById('dock');
+  var backBtn = document.getElementById('back'), nextBtn = document.getElementById('next');
+  function go(i) {
+    i = Math.max(0, Math.min(secs.length - 1, i));
+    window.scrollTo({ top: tops[i] + (i ? 120 : 0), behavior: RM ? 'auto' : 'smooth' });
+  }
+  backBtn.onclick = function () { go(cur - 1); };
+  nextBtn.onclick = function () { go(cur + 1); };
 
   // ---- chapter 03/07/08/09 scenery
   var teams = document.getElementById('teams'), tdots = [];
@@ -106,7 +118,7 @@
     days.appendChild(el('rect', { x: dj * 116, y: 0, width: 108, height: 14, rx: 7, fill: 'var(--line)' }));
     var fg = el('rect', { x: dj * 116, y: 0, width: 0, height: 14, rx: 7, fill: 'var(--acc)' });
     days.appendChild(fg); dbars.push(fg);
-    var tx = el('text', { x: dj * 116, y: 34, 'font-size': 11, fill: 'var(--mute)' }); tx.textContent = 'DAY ' + (dj + 1) + ' · 4H'; days.appendChild(tx);
+    var tx = el('text', { x: dj * 116, y: 36, 'font-size': 13, fill: 'var(--mute)' }); tx.textContent = 'DAY ' + (dj + 1) + ' · 4H'; days.appendChild(tx);
   }
   var tsvg = document.getElementById('tsvg'), FLAB = ['1,400', '40+', '79ms', '12h'], flags = [];
   tsvg.appendChild(el('line', { x1: 10, y1: 44, x2: 340, y2: 44, stroke: 'var(--line)', 'stroke-width': 6, 'stroke-linecap': 'round' }));
@@ -118,7 +130,7 @@
     var x = 10 + f * 330, g = el('g', {});
     g.appendChild(el('line', { x1: x, y1: 44, x2: x, y2: 16, stroke: 'var(--mute)', 'stroke-width': 1.5 }));
     var fl = el('path', { d: 'M' + x + ' 16 L' + (x + 14) + ' 21 L' + x + ' 26 Z', fill: 'var(--line)' }); g.appendChild(fl);
-    var t = el('text', { x: x, y: 74, 'font-size': 12, 'text-anchor': 'middle', fill: 'var(--mute)' }); t.textContent = FLAB[k]; g.appendChild(t);
+    var t = el('text', { x: x, y: 76, 'font-size': 14, 'text-anchor': 'middle', fill: 'var(--mute)' }); t.textContent = FLAB[k]; g.appendChild(t);
     tsvg.appendChild(g); flags.push({ fl: fl, t: t });
   });
   var runner = tsvg.appendChild(el('circle', { cx: 10, cy: 44, r: 9, fill: 'var(--acc)', stroke: 'var(--bg)', 'stroke-width': 3 }));
@@ -235,7 +247,7 @@
   var PIN = { fde: fdeFrame, open: openFrame, noszn: noszFrame };
 
   // ---- scroll loop
-  var cur = 0, ticking = false;
+  var ticking = false;
   function measure() {
     var y = window.scrollY;
     tops = secs.map(function (s) { return s.getBoundingClientRect().top + y; });
@@ -243,8 +255,6 @@
   function frame() {
     ticking = false;
     var st = window.scrollY, vh = window.innerHeight;
-    var max = document.documentElement.scrollHeight - vh;
-    prog.style.width = (max > 0 ? st / max * 100 : 0) + '%';
     var heroOn = st > secs[0].offsetHeight - vh * .5;
     tophire.classList.toggle('on', heroOn); tophire.tabIndex = heroOn ? 0 : -1;
     var c = 0, u = 0;
@@ -323,9 +333,12 @@
     });
     cur = c;
     var ck = secs[u].getAttribute('data-k');
-    topbar.classList.toggle('space', ck === 'degree' || ck === 'open');
+    var night = ck === 'degree' || ck === 'open';
+    topbar.classList.toggle('space', night); dock.classList.toggle('space', night);
+    segs.forEach(function (sg, i) { sg.classList.toggle('on', i <= c); });
+    backBtn.hidden = c === 0; nextBtn.hidden = c === secs.length - 1;
     railBtns.forEach(function (b, i) { b.classList.toggle('on', i === c); if (i === c) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-    countEl.textContent = (c < 10 ? '0' : '') + c + ' / ' + (secs.length - 1);
+    countEl.textContent = (c < 10 ? '0' : '') + c + ' of ' + (secs.length - 1);
   }
   function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', schedule, { passive: true });

@@ -15,14 +15,16 @@
 </head>
 <body>
 <div class="prog" id="prog" aria-hidden="true"></div>
+<a class="sr skip" href="#story">Skip to the story</a>
 <header class="top">
-  <b>zazai<span class="count mono" id="count" aria-hidden="true">00 / 13</span></b>
+  <b><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><circle cx="16" cy="16" r="7" fill="#ffb703"/></svg>zazai<span class="count" id="count">00 of 13</span></b>
   <div class="acts">
     <button type="button" id="theme" class="theme" aria-label="Switch to ink"></button>
     <a id="tophire" class="tophire" href="mailto:zazenquiries@gmail.com?subject=Let%27s%20work%20together" tabindex="-1">Hire me</a>
   </div>
 </header>
 <nav class="rail" id="rail" aria-label="Chapters"></nav>
+<div class="dock" id="dock"><button type="button" id="back" aria-label="Previous chapter">↑ Back</button><button type="button" id="next" aria-label="Next chapter">Next ↓</button></div>
 
 <main id="story">
 
@@ -60,7 +62,7 @@
   <div class="tag mono"><b>03</b>2023 – 2025 · freelance</div>
   <h2 class="hl">I went freelance, fixing small businesses’ problems with <span class="ser">automations.</span></h2>
   <div class="vis" aria-hidden="true"><svg class="flow" viewBox="0 0 560 150" width="100%" style="max-width:560px">
-    <g font-size="12" fill="var(--mute)">
+    <g font-size="14" fill="var(--mute)">
       <rect x="0" y="6" width="130" height="34" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="14" y="28">orders</text>
       <rect x="0" y="58" width="130" height="34" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="14" y="80">invoices</text>
       <rect x="0" y="110" width="130" height="34" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="14" y="132">spreadsheets</text>
@@ -115,9 +117,9 @@
       <path id="path" d="M10 140 C160 140 220 60 400 46 S520 30 550 26" fill="none" stroke="var(--acc)" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
       <g id="puffs" class="sk"></g>
       <g id="rocket" class="sk"><g transform="scale(.62)"><path d="M0 -55 C10 -40 14 -20 14 10 L14 40 L-14 40 L-14 10 C-14 -20 -10 -40 0 -55 Z"/><path d="M14 18 L28 46 L14 40 M-14 18 L-28 46 L-14 40"/><circle cy="-14" r="6"/><path d="M-14 2 L14 2 M-14 30 L14 30 M-8 40 L-10 48 L10 48 L8 40"/><path class="gh" d="M5 -36 L11 -30 M6 -24 L13 -17 M7 -10 L13 -4 M7 6 L13 12 M7 16 L13 22"/><path d="M-6 50 L0 66 L6 50" style="stroke:var(--acc)"/></g></g>
-      <text x="10" y="126" font-size="11" fill="var(--mute)">YEAR 1</text>
-      <text x="196" y="96" font-size="11" fill="var(--mute)">YEAR 2</text>
-      <text x="400" y="72" font-size="11" fill="var(--mute)">YEAR 3</text>
+      <text x="10" y="126" font-size="13" fill="var(--mute)">YEAR 1</text>
+      <text x="196" y="96" font-size="13" fill="var(--mute)">YEAR 2</text>
+      <text x="400" y="72" font-size="13" fill="var(--mute)">YEAR 3</text>
     </svg>
     <div class="big first" id="first">First-Class <span class="ser">Honours</span></div>
     <div class="mono small">75% · TOP 10% OF THE COHORT</div>
@@ -161,7 +163,7 @@
           <path id="arc" d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/>
           <line id="needle" x1="150" y1="150" x2="150" y2="48" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/>
           <circle cx="150" cy="150" r="8" fill="var(--fg)"/>
-          <text x="24" y="168" font-size="11" fill="var(--mute)">0</text><text x="252" y="168" font-size="11" fill="var(--mute)">500</text>
+          <text x="24" y="168" font-size="13" fill="var(--mute)">0</text><text x="246" y="168" font-size="13" fill="var(--mute)">500</text>
         </svg><div class="t-num a lat"><span data-n="487,79">487</span><small>ms</small></div><div class="lab mono">latency</div></div>
       <div class="t-beat" data-b="3"><div class="t-num"><span data-n="0,12">0</span><small>hours</small></div><div class="lab mono">saved across 3 days</div><svg viewBox="0 0 340 40" width="100%" style="max-width:340px;margin-top:14px" id="days"></svg></div>
     </div>
@@ -217,7 +219,7 @@
 </div></section>
 
 </main>
-<noscript><style>.w{opacity:1!important;filter:none!important}.sub,.term div,.stamp{opacity:1!important}.ch{height:auto!important}.stk{position:static!important;height:auto!important;min-height:60svh}</style></noscript>
+<noscript><style>.dock,.rail{display:none!important}.w{opacity:1!important}.sub,.term div,.stamp{opacity:1!important}.ch{height:auto!important}.stk{position:static!important;height:auto!important;min-height:60svh}</style></noscript>
 <script src="app.js"></script>
 </body>
 </html>
