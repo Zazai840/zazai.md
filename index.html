@@ -5,18 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zazai</title>
 <meta name="description" content="Zazai: aerospace engineer and software engineer. A short story, told on scroll.">
-<meta name="theme-color" content="#0e1a2b">
+<meta name="theme-color" content="#eef2f7">
 <meta property="og:title" content="Zazai">
 <meta property="og:description" content="Hi, I’m Zazai, and I like building cool things. Here’s a bit about me.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1a2b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffb703'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zazai-theme')==='ink'?'ink':'paper')}catch(e){document.documentElement.setAttribute('data-theme','paper')}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <header class="top">
   <b>zazai<span class="count mono" id="count" aria-hidden="true">00 / 13</span></b>
-  <a id="tophire" class="tophire" href="mailto:zazenquiries@gmail.com?subject=Let%27s%20work%20together" tabindex="-1">Hire me</a>
+  <div class="acts">
+    <button type="button" id="theme" class="theme" aria-label="Switch to ink"></button>
+    <a id="tophire" class="tophire" href="mailto:zazenquiries@gmail.com?subject=Let%27s%20work%20together" tabindex="-1">Hire me</a>
+  </div>
 </header>
 <nav class="rail" id="rail" aria-label="Chapters"></nav>
 
@@ -165,14 +169,45 @@
   </div>
 </div></section>
 
-<section class="ch short" data-k="open"><div class="stk">
+<section class="ch space open" data-k="open" data-pin><div class="stk">
   <div class="tag mono"><b>11</b>open source · OpenStream</div>
   <h2 class="hl">I build in the open too: dictation for macOS that never leaves <span class="ser">your laptop.</span></h2>
+  <p class="sr">Sample dictation: “move the launch to friday, and send the specs.” Processed on-device.</p>
+  <div class="vis" aria-hidden="true">
+    <svg class="osv" viewBox="0 0 300 300" width="100%">
+      <g id="osky"></g>
+      <g class="art" id="osat"><rect x="-6" y="-5" width="12" height="10" rx="1.5"/><rect x="-26" y="-4" width="16" height="8"/><rect x="10" y="-4" width="16" height="8"/><path d="M-6 0H-10M6 0H10M-22 -4V4M-18 -4V4M-14 -4V4M14 -4V4M18 -4V4M22 -4V4M0 5V10"/><circle cx="0" cy="12" r="2"/></g>
+      <g class="art" id="oface">
+        <path pathLength="1" d="M74 22C46 20 28 42 30 72C31 96 40 112 50 124L48 152"/>
+        <path pathLength="1" d="M74 22C98 22 110 38 110 58L118 76L110 80L112 87L107 91L111 95C109 106 102 111 93 113L91 152"/>
+        <path pathLength="1" d="M88 55Q93 51 98 55"/>
+        <path pathLength="1" d="M60 64C54 64 52 72 55 78C57 82 62 82 64 78"/>
+        <path pathLength="1" class="gh" d="M40 40L50 34M36 50L48 42M34 60L46 52"/>
+      </g>
+      <g class="art" id="olap">
+        <path pathLength="1" d="M134 268V186Q134 178 142 178H276Q284 178 284 186V268"/>
+        <path pathLength="1" d="M118 268H300L292 282H126Z"/>
+        <path pathLength="1" class="gh" d="M196 275H222"/>
+      </g>
+      <path id="osp" d="M111 93C150 92 176 116 174 150C172 176 162 192 150 203" fill="none" stroke="none"/>
+      <path id="owave" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="otxt" font-size="10.5"></g>
+      <g id="ochip" opacity="0"><rect x="142" y="248" width="86" height="14" rx="7" fill="none" stroke-width="1"/><text x="185" y="258" text-anchor="middle" font-size="8.5">● on-device</text></g>
+    </svg>
+  </div>
 </div></section>
 
-<section class="ch short" data-k="noszn"><div class="stk">
+<section class="ch noszn" data-k="noszn" data-pin><div class="stk">
   <div class="tag mono"><b>12</b>on the side · NoSzn</div>
-  <h2 class="hl">And I co-founded a streetwear brand that grew to <span class="ser"><span data-count="0,20,.1,.6">0</span>k followers.</span></h2>
+  <h2 class="hl">And I co-founded a streetwear brand that grew to <span class="ser">20k followers.</span></h2>
+  <div class="vis hood" aria-hidden="true">
+    <svg viewBox="0 0 150 160" width="150" class="hsv">
+      <defs><clipPath id="hc"><path d="M48 18Q75 6 102 18L132 34L144 82L124 88L120 62L118 150H32L30 62L26 88L6 82L18 34Z"/></clipPath></defs>
+      <rect id="hfill" x="0" y="150" width="150" height="12" clip-path="url(#hc)"/>
+      <g class="hln"><path d="M48 18Q75 6 102 18L132 34L144 82L124 88L120 62L118 150H32L30 62L26 88L6 82L18 34Z"/><path d="M52 17Q75 46 98 17"/><path d="M64 34L62 58M86 34L88 58"/><path d="M48 104H102V124H48Z" opacity=".55"/><path d="M32 140H118" opacity=".55"/></g>
+    </svg>
+    <div><div class="big"><span id="nzn">0</span></div><div class="lab mono">Instagram followers</div><div class="mono small">FULL HOODIE = 20,000</div></div>
+  </div>
 </div></section>
 
 <section class="ch short end" data-k="end"><div class="stk">
