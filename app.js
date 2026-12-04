@@ -153,6 +153,87 @@
     var hh = 12 * eo(bq(3, p)); dbars.forEach(function (r, k) { r.setAttribute('width', (108 * cl((hh - k * 4) / 4)).toFixed(1)); });
   }
 
+  // ---- chapter 11 OpenStream: a face speaks a stream into a laptop
+  var osky = document.getElementById('osky'), ostars = [], oseed = 7;
+  function rnd() { oseed = (oseed * 16807) % 2147483647; return oseed / 2147483647; }
+  // Keep stars off the face, the stream and the laptop so nothing crosses the drawing.
+  function busy(x, y) { return (x > 20 && x < 185 && y > 10 && y < 215) || (x > 105 && y > 165); }
+  for (var oi = 0, made = 0; made < 30 && oi < 400; oi++) {
+    var ox = rnd() * 300, oy = rnd() * 290;
+    if (busy(ox, oy)) continue;
+    var oz = 1 + made % 3; made++;
+    var os1 = el('circle', { cx: ox.toFixed(1), cy: oy.toFixed(1), r: oz === 3 ? 1.5 : oz === 2 ? 1 : .6, fill: '#eef2f7', opacity: oz === 3 ? .85 : .45 });
+    osky.appendChild(os1); ostars.push({ el: os1, z: oz });
+  }
+  var osp = document.getElementById('osp'), OSPL = osp.getTotalLength();
+  var OLINES = ['move the launch', 'to friday, and', 'send the specs.'], OALL = OLINES.join(' ');
+  var otxt = document.getElementById('otxt');
+  var otl = OLINES.map(function (l, k) { return otxt.appendChild(el('text', { x: 144, y: 200 + k * 15 })); });
+  var ocaret = otxt.appendChild(el('rect', { width: 5, height: 1.6, opacity: 0 }));
+  var owave = document.getElementById('owave'), ochip = document.getElementById('ochip'), osat = document.getElementById('osat');
+  var oface = [].slice.call(document.querySelectorAll('#oface path')), olap = [].slice.call(document.querySelectorAll('#olap path'));
+  function opt(s) { return osp.getPointAtLength(cl(s) * OSPL); }
+  function oang(s) { var a = opt(s - .01), b = opt(s + .01); return Math.atan2(b.y - a.y, b.x - a.x); }
+  function setDraw(list, q) { list.forEach(function (e) { e.style.strokeDasharray = '1'; e.style.strokeDashoffset = (1 - q).toFixed(3); }); }
+  // p is the chapter's pinned progress, 0 to 1. The face draws, the laptop draws, the wave runs
+  // from the mouth to the screen and flattens as it lands, then the words type.
+  function openFrame(p) {
+    ostars.forEach(function (o) { o.el.setAttribute('transform', 'translate(0 ' + ((.5 - p) * o.z * 24).toFixed(1) + ')'); });
+    osat.setAttribute('transform', 'translate(' + (250 - p * 70).toFixed(1) + ' ' + (40 + p * 18).toFixed(1) + ') rotate(' + (-18 + p * 30).toFixed(1) + ')');
+    setDraw(oface, RM ? 1 : eo(cl(p / .16)));
+    setDraw(olap, RM ? 1 : eo(cl((p - .06) / .16)));
+    var h = RM ? 1 : cl((p - .18) / .26), f = p * 5.5;
+    var typed = RM ? OALL.length : Math.round(OALL.length * cl((p - .4) / .4));
+    var flow = RM ? 0 : 1 - cl((p - .82) / .1);
+    var d = '', n = 70;
+    for (var j = 0; j <= n; j++) {
+      var s = h * j / n, P = opt(s), an = oang(s) + Math.PI / 2;
+      var o = 7 * Math.pow(1 - s, 1.3) * flow * Math.sin(s * 44 - f * 6);
+      d += (j ? 'L' : 'M') + (P.x + Math.cos(an) * o).toFixed(1) + ' ' + (P.y + Math.sin(an) * o).toFixed(1);
+    }
+    owave.setAttribute('d', h > 0 && flow > 0 ? d : '');
+    owave.setAttribute('opacity', (.25 + .75 * flow).toFixed(2));
+    var left = typed, last = null;
+    otl.forEach(function (t, k) {
+      var L = OLINES[k], c = Math.max(0, Math.min(L.length, left));
+      t.textContent = L.slice(0, c); left -= L.length + 1;
+      if (c > 0) last = { t: t, k: k, c: c };
+    });
+    if (last && typed < OALL.length) {
+      ocaret.setAttribute('x', 144 + last.t.getComputedTextLength() + 1); ocaret.setAttribute('y', 200 + last.k * 15 + 2); ocaret.setAttribute('opacity', 1);
+    } else ocaret.setAttribute('opacity', 0);
+    var cq = RM ? 1 : cl((p - .84) / .06);
+    ochip.setAttribute('opacity', cq); ochip.setAttribute('transform', 'translate(0 ' + ((1 - cq) * 4).toFixed(1) + ')');
+  }
+
+  // ---- chapter 12 NoSzn: the hoodie fills as the follower count climbs
+  var hfill = document.getElementById('hfill'), nzn = document.getElementById('nzn');
+  function noszFrame(p) {
+    var q = RM ? 1 : eo(cl((p - .12) / .66));
+    nzn.innerHTML = q >= 1 ? '20<span class="ser">k</span>' : Math.round(20000 * q).toLocaleString('en-GB');
+    hfill.setAttribute('y', (150 - 138 * q).toFixed(1)); hfill.setAttribute('height', (138 * q + 12).toFixed(1));
+  }
+
+  // ---- theme switch: Paper by default, Ink on the moon
+  var themeBtn = document.getElementById('theme'), themeMeta = document.querySelector('meta[name="theme-color"]');
+  var MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>';
+  var SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>';
+  function paintTheme() {
+    var ink = document.documentElement.getAttribute('data-theme') === 'ink';
+    themeBtn.innerHTML = ink ? SUN : MOON;
+    themeBtn.setAttribute('aria-label', ink ? 'Switch to paper' : 'Switch to ink');
+    if (themeMeta) themeMeta.setAttribute('content', ink ? '#0e1a2b' : '#eef2f7');
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'ink' ? 'paper' : 'ink';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('zazai-theme', next); } catch (e) {}
+    paintTheme();
+  });
+  paintTheme();
+
+  var PIN = { fde: fdeFrame, open: openFrame, noszn: noszFrame };
+
   // ---- scroll loop
   var cur = 0, ticking = false;
   function measure() {
@@ -166,18 +247,19 @@
     prog.style.width = (max > 0 ? st / max * 100 : 0) + '%';
     var heroOn = st > secs[0].offsetHeight - vh * .5;
     tophire.classList.toggle('on', heroOn); tophire.tabIndex = heroOn ? 0 : -1;
-    var c = 0;
+    var c = 0, u = 0;
     secs.forEach(function (sec, i) {
       var top = tops[i], h = sec.offsetHeight;
       if (st + vh * .5 >= top) c = i;
+      if (st + 64 >= top) u = i; // the chapter under the 64 px top bar
       var p = cl((st - top + vh * .55) / (h - vh * .45));
       var near = st + vh > top - 40 && st < top + h + 40;
       if (!near) return;
       var k = sec.getAttribute('data-k');
-      if (k === 'fde') {
-        // Chapter 10 pins for its whole height, so its own progress runs from top to release.
-        var pf = cl((st - top) / (h - vh));
-        fdeFrame(pf);
+      if (sec.hasAttribute('data-pin')) {
+        // Pinned chapters (10, 11, 12) run their own progress from top to release; their
+        // headline words light on the way in, before the chapter pins.
+        PIN[k](cl((st - top) / (h - vh)));
         var wr = cl((st - top + vh * .6) / (vh * .6 + (h - vh) * .1));
         sec._words.forEach(function (w, n) { w.classList.toggle('on', RM || wr > n / sec._words.length + .02); });
         return;
@@ -240,7 +322,8 @@
       if (k === 'paper') { var q5 = cl((pv - .1) / .5); wave('w1', 0, q5); wave('w2', 2.094, q5); wave('w3', 4.189, q5); }
     });
     cur = c;
-    topbar.classList.toggle('space', secs[c].getAttribute('data-k') === 'degree');
+    var ck = secs[u].getAttribute('data-k');
+    topbar.classList.toggle('space', ck === 'degree' || ck === 'open');
     railBtns.forEach(function (b, i) { b.classList.toggle('on', i === c); if (i === c) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     countEl.textContent = (c < 10 ? '0' : '') + c + ' / ' + (secs.length - 1);
   }
