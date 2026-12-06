@@ -33,8 +33,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:
 .top{position:fixed;left:0;right:0;top:0;height:64px;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:0 20px;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));background:var(--bg);pointer-events:none;transition:background .3s,color .3s}
 .top{color:var(--fg)}
 .top b{display:flex;align-items:center;gap:8px;font-weight:750;font-size:24px;letter-spacing:-.02em}
-.mark{flex:none;width:28px;height:28px}
-.mark rect{fill:#0e1a2b;stroke:var(--line);stroke-width:1}
+.top b a.home{color:inherit;text-decoration:none;display:flex;align-items:center;min-height:44px}
 .top.space{background:#0b1f3f;--fg:#eef2f7;--mute:#a9b9d0;--line:#2c4468;--dot:#8fa0b8;--acc:#ffb703;--acct:#ffb703;--on:#0e1a2b}
 .acts{display:flex;align-items:center;gap:8px}
 .theme{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--fg);cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .16s var(--ease),border-color .3s,color .3s}
