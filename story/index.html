@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Story · Zazai</title>
+<meta name="description" content="Zazai: aerospace engineer and software engineer. A short story, told on scroll.">
+<meta name="theme-color" content="#eef2f7">
+<meta property="og:title" content="Zazai">
+<meta property="og:description" content="Hi, I’m Zazai, and I like building cool things. Here’s a bit about me.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1a2b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffb703'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zazai-theme')==='ink'?'ink':'paper')}catch(e){document.documentElement.setAttribute('data-theme','paper')}</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<a class="sr skip" href="#story">Skip to the story</a>
+<header class="top">
+  <b><a class="home" href="/">zazai</a><span class="count" id="count">00 of 13</span></b>
+  <div class="acts">
+    <button type="button" id="theme" class="theme" aria-label="Switch to ink"></button>
+    <a id="tophire" class="tophire" href="mailto:contact@zazai.dev?subject=Let%27s%20work%20together" tabindex="-1">Hire me</a>
+  </div>
+</header>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<div class="dock" id="dock"><button type="button" id="back" aria-label="Previous chapter">↑ Back</button><button type="button" id="next" aria-label="Next chapter">Next ↓</button></div>
+
+<main id="story">
+
+<section class="ch short hero" data-k="hi"><div class="stk">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="tag mono"><b>##</b>hello</div>
+  <h1 class="hl">Hi, I’m Zazai, and I like building <span class="ser">cool things.</span></h1>
+  <p class="sub on">Here’s a bit about me.</p>
+  <div class="cue mono" aria-hidden="true"><i>↓</i> scroll</div>
+</div></section>
+
+<section class="ch" data-k="alevels"><div class="stk">
+  <div class="tag mono"><b>01</b>2020 – 2022 · Leicester</div>
+  <h2 class="hl">I’ve always liked to understand how things <span class="ser">go together.</span></h2>
+  <div class="vis" aria-hidden="true"><div class="pieces">
+    <div class="pc hot" data-x="-160"><small class="mono">PHYSICS</small><b>A*</b></div>
+    <div class="pc" data-x="0" data-y="80"><small class="mono">MATHS</small><b>A</b></div>
+    <div class="pc" data-x="160"><small class="mono">CHEMISTRY</small><b>A</b></div>
+  </div></div>
+  <p class="sub">So I took Physics, Maths and Chemistry at A-level.</p>
+</div></section>
+
+<section class="ch" data-k="code"><div class="stk">
+  <div class="tag mono"><b>02</b>after college</div>
+  <h2 class="hl">Then I taught myself <span class="ser">to code.</span></h2>
+  <div class="vis" aria-hidden="true"><div class="term mono">
+    <div><span class="pr">$</span> node hello.js</div>
+    <div>hello, world</div>
+    <div><span class="pr">$</span> git commit -m "my first real thing"</div>
+    <div><span class="pr">$</span> npm run deploy</div>
+    <div class="ok">✓ live. someone is using it.</div>
+  </div></div>
+</div></section>
+
+<section class="ch" data-k="freelance"><div class="stk">
+  <div class="tag mono"><b>03</b>2023 – 2025 · freelance</div>
+  <h2 class="hl">I went freelance, fixing small businesses’ problems with <span class="ser">automations.</span></h2>
+  <div class="vis" aria-hidden="true"><svg class="flow" viewBox="0 0 560 150" width="100%" style="max-width:560px">
+    <g font-size="14" fill="var(--mute)">
+      <rect x="0" y="6" width="130" height="34" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="14" y="28">orders</text>
+      <rect x="0" y="58" width="130" height="34" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="14" y="80">invoices</text>
+      <rect x="0" y="110" width="130" height="34" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="14" y="132">spreadsheets</text>
+    </g>
+    <g fill="none" stroke="var(--acc)" stroke-width="2" class="draw">
+      <path d="M130 23 C230 23 260 75 360 75" pathLength="1"/>
+      <path d="M130 75 L360 75" pathLength="1"/>
+      <path d="M130 127 C230 127 260 75 360 75" pathLength="1"/>
+    </g>
+    <g class="land" opacity="0"><rect x="360" y="52" width="190" height="46" rx="23" fill="var(--acc)"/><text x="455" y="80" text-anchor="middle" font-size="14" fill="var(--on)">automated ✓</text></g>
+  </svg></div>
+</div></section>
+
+<section class="ch" data-k="cafe"><div class="stk">
+  <div class="tag mono"><b>04</b>the café app</div>
+  <h2 class="hl">Along the way I built a SaaS that tracks a café’s ingredient stock <span class="ser">on its own.</span></h2>
+  <div class="vis" aria-hidden="true"><div class="row">
+    <div class="bars">
+      <div class="bar"><div class="t"><div class="f"></div></div>MILK</div>
+      <div class="bar"><div class="t"><div class="f"></div></div>BEANS</div>
+      <div class="bar"><div class="t"><div class="f"></div></div>OAT</div>
+    </div>
+    <div><div class="big"><span data-count="0,10,.15,.8">0</span> <span class="ser">cafés</span></div><div class="mono small">ACROSS THE MIDLANDS</div><span class="pill ok mono" id="reorder">✓ reorder sent</span></div>
+  </div></div>
+</div></section>
+
+<section class="ch" data-k="edtech"><div class="stk">
+  <div class="tag mono"><b>05</b>edtech</div>
+  <h2 class="hl">Then software that helps students use AI <span class="ser">within the rules.</span></h2>
+  <div class="vis" aria-hidden="true"><div class="stamps"><div class="stamp mono">award-winning</div><div class="stamp mono">patent-pending</div></div></div>
+</div></section>
+
+<section class="ch space" data-k="degree"><div class="stk">
+  <div class="sky" aria-hidden="true">
+    <svg class="stars" id="stars" viewBox="0 0 400 660" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="eqs" id="eqs">
+      <span style="left:30%;top:112%" data-s="-240" data-r="-4">Δv = I<sub>sp</sub>g₀ ln(m₀/m<sub>f</sub>)</span>
+      <span style="left:4%;top:78%" data-s="-90" data-r="3">p + ½ρv² = const</span>
+      <span style="right:4%;top:86%" data-s="-120" data-r="-2">Re = ρvL/μ</span>
+      <span style="left:46%;top:94%" data-s="-160" data-r="5">∇·u = 0</span>
+      <span style="left:58%;top:72%" data-s="-70" data-r="-6">M = v/a</span>
+      <span style="left:10%;top:104%" data-s="-200" data-r="-3">T² ∝ a³</span>
+    </div>
+    <svg class="sk" id="jet" viewBox="-70 -40 140 80" width="120" style="left:-140px;top:73%"><g transform="rotate(-14)"><path d="M-62 0 C-40 -6 20 -7 62 0 C20 7 -40 6 -62 0 Z"/><path d="M-28 -3 L12 -3 L-38 -34 L-50 -34 Z M-28 3 L12 3 L-38 34 L-50 34 Z"/><path d="M-54 -2 L-64 -16 L-46 -3"/><ellipse cx="38" cy="0" rx="9" ry="3"/><path class="gh" d="M-36 -14 L-30 -8 M-40 -22 L-33 -15 M-34 14 L-28 8 M-40 22 L-33 15 M-10 -2 L-4 2 M0 -2 L6 2"/></g></svg>
+    <svg class="sk" id="sat" viewBox="-42 -24 84 48" width="64" style="right:6%;top:90%"><g transform="rotate(20)"><path d="M-8 -8 L8 -8 L8 8 L-8 8 Z"/><path d="M-8 0 L-14 0 M8 0 L14 0"/><path d="M-14 -7 L-38 -7 L-38 7 L-14 7 Z M14 -7 L38 -7 L38 7 L14 7 Z"/><path class="gh" d="M-30 -7 L-30 7 M-22 -7 L-22 7 M22 -7 L22 7 M30 -7 L30 7"/><path d="M0 -8 L0 -16"/><circle cx="0" cy="-18" r="2"/></g></svg>
+  </div>
+  <div class="tag mono"><b>06</b>2023 – 2026 · University of Leicester</div>
+  <h2 class="hl">Meanwhile, I studied <span class="ser">Aerospace Engineering.</span></h2>
+  <div class="vis">
+    <svg class="v-sketch" viewBox="0 0 560 150" width="100%" style="max-width:560px;overflow:visible" aria-hidden="true">
+      <path id="fp" d="M10 140 C160 140 220 60 400 46 S520 30 550 26" fill="none" stroke="var(--dim)" stroke-width="2" stroke-dasharray="4 6"/>
+      <path id="path" d="M10 140 C160 140 220 60 400 46 S520 30 550 26" fill="none" stroke="var(--acc)" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <g id="puffs" class="sk"></g>
+      <g id="rocket" class="sk"><g transform="scale(.62)"><path d="M0 -55 C10 -40 14 -20 14 10 L14 40 L-14 40 L-14 10 C-14 -20 -10 -40 0 -55 Z"/><path d="M14 18 L28 46 L14 40 M-14 18 L-28 46 L-14 40"/><circle cy="-14" r="6"/><path d="M-14 2 L14 2 M-14 30 L14 30 M-8 40 L-10 48 L10 48 L8 40"/><path class="gh" d="M5 -36 L11 -30 M6 -24 L13 -17 M7 -10 L13 -4 M7 6 L13 12 M7 16 L13 22"/><path d="M-6 50 L0 66 L6 50" style="stroke:var(--acc)"/></g></g>
+      <text x="10" y="126" font-size="13" fill="var(--mute)">YEAR 1</text>
+      <text x="196" y="96" font-size="13" fill="var(--mute)">YEAR 2</text>
+      <text x="400" y="72" font-size="13" fill="var(--mute)">YEAR 3</text>
+    </svg>
+    <div class="big first" id="first">First-Class <span class="ser">Honours</span></div>
+    <div class="mono small">75% · TOP 10% OF THE COHORT</div>
+  </div>
+</div></section>
+
+<section class="ch" data-k="founders"><div class="stk">
+  <div class="tag mono"><b>07</b>Founders Society · president</div>
+  <h2 class="hl">I started a student startup accelerator, and held founders to <span class="ser">their milestones.</span></h2>
+  <div class="vis" aria-hidden="true"><svg class="dots" viewBox="0 0 560 140" width="100%" style="max-width:560px" id="teams"></svg>
+  <div class="mono small">HACKATHONS · PITCH NIGHTS · CROSS-DISCIPLINE TEAMS</div></div>
+</div></section>
+
+<section class="ch" data-k="imperial"><div class="stk">
+  <div class="tag mono"><b>08</b>2026 · Imperial College London</div>
+  <h2 class="hl">We pitched OrbitOps, trust checks for AI on satellites, and came <span class="ser">1st of 130.</span></h2>
+  <div class="vis" aria-hidden="true"><svg class="dots" viewBox="0 0 560 120" width="100%" style="max-width:560px" id="t130"></svg></div>
+</div></section>
+
+<section class="ch" data-k="paper"><div class="stk">
+  <div class="tag mono"><b>09</b>final-year project</div>
+  <h2 class="hl">My final-year research became a peer-reviewed paper, <span class="ser">first author.</span></h2>
+  <div class="vis"><svg viewBox="0 0 560 110" width="100%" style="max-width:560px" aria-hidden="true">
+    <path id="w1" fill="none" stroke="var(--acc)" stroke-width="2.5"/>
+    <path id="w2" fill="none" stroke="var(--fg)" stroke-width="2" opacity=".6"/>
+    <path id="w3" fill="none" stroke="var(--mute)" stroke-width="2" opacity=".6"/>
+  </svg>
+  <div class="mono small">NEURAL-NETWORK MPC FOR THREE-PHASE INVERTERS · ELECTRONICS (MDPI) · NOV 2026</div></div>
+</div></section>
+
+<section class="ch fde" data-k="fde" data-pin><div class="stk">
+  <div class="tag mono"><b>10</b>FDE</div>
+  <h2 class="hl">Built a race management platform for a <span class="ser">non-profit.</span></h2>
+  <p class="sr">1,400 participants. 40+ volunteers on the platform. Latency down from 487 ms to 79 ms. 12 hours saved across 3 days.</p>
+  <div class="v-track" aria-hidden="true">
+    <div class="t-disp">
+      <div class="t-beat" data-b="0"><div class="t-num"><span data-n="0,1400,1">0</span></div><div class="lab mono">participants</div><div class="crowd" id="crowd"></div></div>
+      <div class="t-beat" data-b="1"><div class="t-num"><span data-n="0,40">0</span><span class="plus" data-plus>+</span></div><div class="lab mono">volunteers on the platform</div></div>
+      <div class="t-beat" data-b="2"><svg class="gauge" viewBox="0 0 300 170" width="100%">
+          <path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
+          <path id="arc" d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/>
+          <line id="needle" x1="150" y1="150" x2="150" y2="48" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="150" cy="150" r="8" fill="var(--fg)"/>
+          <text x="24" y="168" font-size="13" fill="var(--mute)">0</text><text x="246" y="168" font-size="13" fill="var(--mute)">500</text>
+        </svg><div class="t-num a lat"><span data-n="487,79">487</span><small>ms</small></div><div class="lab mono">latency</div></div>
+      <div class="t-beat" data-b="3"><div class="t-num"><span data-n="0,12">0</span><small>hours</small></div><div class="lab mono">saved across 3 days</div><svg viewBox="0 0 340 40" width="100%" style="max-width:340px;margin-top:14px" id="days"></svg></div>
+    </div>
+    <div class="t-track"><svg viewBox="0 0 350 96" width="100%" height="96" id="tsvg"></svg></div>
+  </div>
+</div></section>
+
+<section class="ch space open" data-k="open" data-pin><div class="stk">
+  <div class="tag mono"><b>11</b>open source · OpenStream</div>
+  <h2 class="hl">I build in the open too: dictation for macOS that never leaves <span class="ser">your laptop.</span></h2>
+  <p class="sr">Sample dictation: “move the launch to friday, and send the specs.” Processed on-device.</p>
+  <div class="vis" aria-hidden="true">
+    <svg class="osv" viewBox="0 0 300 300" width="100%">
+      <g id="osky"></g>
+      <g class="art" id="osat"><rect x="-6" y="-5" width="12" height="10" rx="1.5"/><rect x="-26" y="-4" width="16" height="8"/><rect x="10" y="-4" width="16" height="8"/><path d="M-6 0H-10M6 0H10M-22 -4V4M-18 -4V4M-14 -4V4M14 -4V4M18 -4V4M22 -4V4M0 5V10"/><circle cx="0" cy="12" r="2"/></g>
+      <g class="art" id="oface">
+        <path pathLength="1" d="M74 22C46 20 28 42 30 72C31 96 40 112 50 124L48 152"/>
+        <path pathLength="1" d="M74 22C98 22 110 38 110 58L118 76L110 80L112 87L107 91L111 95C109 106 102 111 93 113L91 152"/>
+        <path pathLength="1" d="M88 55Q93 51 98 55"/>
+        <path pathLength="1" d="M60 64C54 64 52 72 55 78C57 82 62 82 64 78"/>
+        <path pathLength="1" class="gh" d="M40 40L50 34M36 50L48 42M34 60L46 52"/>
+      </g>
+      <g class="art" id="olap">
+        <path pathLength="1" d="M134 268V186Q134 178 142 178H276Q284 178 284 186V268"/>
+        <path pathLength="1" d="M118 268H300L292 282H126Z"/>
+        <path pathLength="1" class="gh" d="M196 275H222"/>
+      </g>
+      <path id="osp" d="M111 93C150 92 176 116 174 146C173 158 168 170 162 180" fill="none" stroke="none"/>
+      <path id="owave" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="otxt" font-size="10.5"></g>
+      <g id="ochip" opacity="0"><rect x="142" y="248" width="86" height="14" rx="7" fill="none" stroke-width="1"/><text x="185" y="258" text-anchor="middle" font-size="8.5">● on-device</text></g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="ch noszn" data-k="noszn" data-pin><div class="stk">
+  <div class="tag mono"><b>12</b>on the side · NoSzn</div>
+  <h2 class="hl">And I co-founded a streetwear brand that grew to <span class="ser">20k followers.</span></h2>
+  <div class="vis hood" aria-hidden="true">
+    <svg viewBox="0 0 150 160" width="150" class="hsv">
+      <defs><clipPath id="hc"><path d="M48 18Q75 6 102 18L132 34L144 82L124 88L120 62L118 150H32L30 62L26 88L6 82L18 34Z"/></clipPath></defs>
+      <rect id="hfill" x="0" y="150" width="150" height="12" clip-path="url(#hc)"/>
+      <g class="hln"><path d="M48 18Q75 6 102 18L132 34L144 82L124 88L120 62L118 150H32L30 62L26 88L6 82L18 34Z"/><path d="M52 17Q75 46 98 17"/><path d="M64 34L62 58M86 34L88 58"/><path d="M48 104H102V124H48Z" opacity=".55"/><path d="M32 140H118" opacity=".55"/></g>
+    </svg>
+    <div><div class="big"><span id="nzn">0</span></div><div class="lab mono">Instagram followers</div><div class="mono small">FULL HOODIE = 20,000</div></div>
+  </div>
+</div></section>
+
+<section class="ch short end" data-k="end"><div class="stk">
+  <h2 class="hl">I’m Zazai, and I strive for <span class="ser">excellence.</span></h2>
+  <div><a class="hire" href="mailto:contact@zazai.dev?subject=Let%27s%20work%20together">Hire me</a></div>
+  <nav class="links" aria-label="More about me"><a class="lk" href="/assets/Abdulaziz-Zazai-CV.pdf" download>CV <small>PDF ↓</small></a><a class="lk" href="https://github.com/Zazai840" target="_blank" rel="noopener">GitHub <small>↗</small></a><a class="lk" href="https://www.linkedin.com/in/abdulaziz-zazai-809526244" target="_blank" rel="noopener">LinkedIn <small>↗</small></a></nav>
+</div></section>
+
+</main>
+<noscript><style>.dock,.rail{display:none!important}.w{opacity:1!important}.sub,.term div,.stamp{opacity:1!important}.ch{height:auto!important}.stk{position:static!important;height:auto!important;min-height:60svh}</style></noscript>
+<script src="/app.js"></script>
+</body>
+</html>
