@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The product name is a working title. Change NAME in the script below, and the words "cafe agent" in this head. -->
+<title>cafe agent: someone can’t come in? Sorted before you open</title>
+<meta name="description" content="cafe agent finds who can cover, writes the WhatsApp and checks every supplier invoice for price rises and short deliveries. Join the waitlist for independent cafes.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="cafe agent: someone can’t come in? Sorted before you open">
+<meta property="og:description" content="For independent cafes. Finds who can cover, writes the WhatsApp, checks every supplier invoice. Join the waitlist.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181715" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B4C8C' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z'/%3E%3Cpath d='M16 10h1.5a2.5 2.5 0 0 1 0 5H16'/%3E%3C/svg%3E">
+<style>
+/* Paper tokens, the same ones /openstream uses. Dark follows the visitor's system setting. */
+:root {
+  --ground: #F4F1EA; --surface: #FBF9F4; --inset: #ECE7DC;
+  --line: #D9D2C2; --line-hi: #8F8672;
+  --fg: #2B2822; --fg-hi: #1C1913; --muted: #5A5448; --faint: #675F50;
+  --acc: #2B4C8C; --btn: #2B4C8C; --on-btn: #fff; --acc-tint: #DDE5F3; --ok: #2F6B3F;
+  --warn: #8A4B12; --warn-tint: #F6E4D2;
+  --serif: ui-serif, "New York", Georgia, serif;
+  --sans: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #181715; --surface: #211F1C; --inset: #121110;
+    --line: #34312B; --line-hi: #7C7567;
+    --fg: #E4DFD2; --fg-hi: #F6F2E9; --muted: #B8B1A2; --faint: #A39C8C;
+    --acc: #9DB4E8; --btn: #9DB4E8; --on-btn: #12182A; --acc-tint: #25304A; --ok: #8CC49A;
+    --warn: #F0B27A; --warn-tint: #3A2A1C;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--fg); font: 15px/1.55 var(--sans); }
+h1, h2, h3 { font-family: var(--serif); color: var(--fg-hi); font-weight: 600; margin: 0; text-wrap: balance; }
+h1 { font-size: 34px; line-height: 1.12; letter-spacing: -0.01em; }
+h2 { font-size: 24px; line-height: 1.2; margin-bottom: 12px; }
+h3 { font-size: 17px; }
+p { margin: 0; }
+a { color: var(--acc); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.mut { color: var(--muted); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.skip { position: absolute; left: -999px; top: 8px; min-height: 44px; display: inline-flex; align-items: center; background: var(--btn); color: var(--on-btn); padding: 10px 14px; border-radius: 7px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.brand { display: flex; gap: 8px; align-items: center; font: 600 18px var(--serif); color: var(--fg-hi); }
+.brand svg { width: 22px; height: 22px; color: var(--acc); }
+.navcta { font: 14px var(--sans); color: var(--acc); background: none; border: 0; min-height: 44px; padding: 0 4px; cursor: pointer; }
+
+section { padding: 32px 0; border-top: 1px solid var(--line); }
+.hero { border-top: 0; padding: 28px 0 32px; }
+.eyebrow { font: 12px var(--mono); color: var(--faint); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; }
+.lead { font-size: 17px; color: var(--muted); margin-top: 12px; }
+.meta { font-size: 13px; color: var(--faint); margin-top: 12px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 7px; background: var(--btn); color: var(--on-btn); font: 600 15px var(--sans); border: 0; cursor: pointer; transition: transform 120ms var(--ease); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .6; cursor: default; }
+.btn.ghost { background: var(--surface); color: var(--fg-hi); border: 1px solid var(--line-hi); }
+.btn.full { width: 100%; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+
+/* The 7:48am message demo */
+.phone { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px; max-width: 340px; margin: 20px auto 0; }
+.chathead { display: flex; justify-content: space-between; font-size: 12px; color: var(--faint); padding: 0 4px 8px; border-bottom: 1px solid var(--line); }
+.bub { max-width: 88%; padding: 9px 12px; border-radius: 14px; margin-top: 10px; font-size: 14px; line-height: 1.4; }
+.bub.in { background: var(--inset); border-bottom-left-radius: 4px; }
+.bub.ag { background: var(--acc-tint); color: var(--fg-hi); margin-left: auto; border-bottom-right-radius: 4px; }
+.bub .who { display: block; font-size: 11px; color: var(--faint); margin-bottom: 2px; }
+.bub.ag .who { color: var(--muted); }
+.draft { background: var(--surface); border: 1px dashed var(--line-hi); border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 13px; color: var(--fg); }
+.bub .row { margin-top: 8px; }
+.bub .row .btn { min-height: 44px; padding: 0 14px; font-size: 14px; }
+.ok { color: var(--ok); font-weight: 600; font-size: 14px; }
+.step-in { animation: caIn 200ms var(--ease) both; }
+@keyframes caIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.under { text-align: center; margin-top: 10px; font-size: 13px; }
+
+/* Invoice demo */
+.inv { font-size: 13px; }
+.inv .ih { display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--faint); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.inv .ln { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.inv .ln b { font-weight: 600; color: var(--fg-hi); }
+.inv .pr { font: 12.5px var(--mono); text-align: right; }
+.inv .flag { grid-column: 1 / -1; display: none; font-size: 12.5px; color: var(--warn); background: var(--warn-tint); border-radius: 6px; padding: 4px 8px; margin-top: 4px; }
+.inv.checked .flag { display: block; }
+.inv.checked .hit { color: var(--warn); }
+.inv .acts { margin-top: 12px; }
+
+.nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.num { background: var(--inset); border-radius: 8px; padding: 10px 12px; }
+.num span { display: block; font-size: 12px; color: var(--faint); }
+.num b { font: 600 20px var(--serif); color: var(--fg-hi); }
+.trust { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.trust li { display: flex; gap: 10px; align-items: flex-start; }
+.trust i { flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--acc-tint); color: var(--acc); font: 600 13px/22px var(--sans); text-align: center; font-style: normal; }
+
+/* Form */
+form { display: grid; gap: 14px; }
+.fld { display: grid; gap: 6px; }
+label, .lbl { font-size: 14px; font-weight: 600; color: var(--fg-hi); }
+.hint { font-size: 13px; color: var(--faint); font-weight: 400; }
+input[type=text], input[type=email], input[type=tel], textarea { font: 16px var(--sans); color: var(--fg-hi); background: var(--surface); border: 1px solid var(--line-hi); border-radius: 7px; padding: 11px 12px; min-height: 48px; width: 100%; }
+textarea { min-height: 88px; resize: vertical; line-height: 1.4; }
+.err { font-size: 13px; color: var(--warn); display: none; }
+.bad .err { display: block; }
+.bad input { border-color: var(--warn); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 14px var(--sans); color: var(--fg); display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-hi); border-radius: 22px; background: var(--surface); cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--acc); background: var(--acc-tint); color: var(--fg-hi); font-weight: 600; }
+.progress { font: 12px var(--mono); color: var(--faint); display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.progress i { display: block; height: 4px; flex: 1; border-radius: 2px; background: var(--inset); }
+.progress i.on { background: var(--btn); }
+.priv { font-size: 12.5px; color: var(--faint); }
+.skipbtn { background: none; border: 0; color: var(--acc); font: 14px var(--sans); min-height: 44px; cursor: pointer; text-decoration: underline; }
+.notice { font-size: 13.5px; color: var(--warn); background: var(--warn-tint); border-radius: 8px; padding: 8px 12px; }
+.done { text-align: center; padding: 24px 8px; }
+.done .mark { width: 48px; height: 48px; border-radius: 50%; background: var(--acc-tint); color: var(--acc); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 22px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.formwrap { max-width: 560px; }
+#privacy p { margin-top: 8px; }
+#privacy ul { margin: 8px 0 0; padding-left: 18px; }
+
+footer { padding: 20px 0 28px; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 0 20px; }
+footer a, footer span { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); }
+
+.sticky { position: fixed; left: 0; right: 0; bottom: 0; background: var(--ground); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); z-index: 5; transform: translateY(110%); transition: transform 200ms var(--ease); }
+.sticky.show { transform: none; }
+body.has-sticky { padding-bottom: 76px; }
+
+@media (min-width: 720px) {
+  .wrap { padding: 0 48px; }
+  h1 { font-size: 48px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .phone { margin-top: 0; }
+  .hero { padding: 56px 0; }
+  section { padding: 48px 0; }
+  .nums { grid-template-columns: repeat(4, 1fr); }
+  .sticky { display: none; }
+  body.has-sticky { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .sticky { transition: none; }
+  .step-in { animation: none; }
+}
+</style>
+<script data-goatcounter="https://zazai840.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="has-sticky">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <span class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1 1 1.2 1 2.2M11.5 3.5c0 1 1 1.2 1 2.2"/></svg><span data-name>cafe agent</span></span>
+  <button class="navcta" type="button" data-go data-goatcounter-click="waitlist-nav" data-goatcounter-title="Join the waitlist (top bar)">Join the waitlist</button>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap"><div class="grid">
+  <div>
+    <p class="eyebrow">For independent cafes</p>
+    <h1>Someone can’t come in. Sorted before you open.</h1>
+    <p class="lead"><span data-name>cafe agent</span> finds who can cover, writes the WhatsApp and moves the shift in Square. It checks every supplier invoice too.</p>
+    <div style="margin-top:20px"><button class="btn" type="button" data-go data-goatcounter-click="waitlist-hero" data-goatcounter-title="Join the waitlist (hero)">Join the waitlist</button></div>
+    <p class="meta">Free to join · 2 minutes · Starts with Square tills</p>
+  </div>
+  <div>
+    <div class="phone" role="group" aria-label="Demo: a staff message at 7:48am">
+      <div class="chathead"><span>Staff group</span><span>7:48am</span></div>
+      <div class="bub in"><span class="who">Jess</span>So sorry, can’t come in today. Been sick all night.</div>
+      <div id="cv-steps" aria-live="polite"></div>
+      <div style="margin-top:12px" id="cv-btn"><button class="btn ghost full" type="button" data-act="sort">Sort it</button></div>
+    </div>
+    <p class="under mut">You’re down to two, with a queue at eight.</p>
+  </div>
+</div></div></section>
+
+<section><div class="wrap"><div class="grid">
+  <div>
+    <h2>Your suppliers put their prices up. Did you spot it?</h2>
+    <p class="mut">Prices used to go up once a year. Now it feels like every month, and nobody tells you. Snap or forward the invoice. <span data-name>cafe agent</span> flags any price up more than 5%, what it costs you a week, and anything short. Then it drafts the email to the supplier.</p>
+  </div>
+  <div class="card inv" id="inv">
+    <div class="ih"><span>Invoice · Thursday delivery</span><span>4 lines</span></div>
+    <div class="ln"><b>Oat milk, 6 × 1L</b><span class="pr hit">£10.20 → £11.40</span><span class="flag">Up 12% · costs you £7.20 a week</span></div>
+    <div class="ln"><b>Paper cups 12oz, box</b><span class="pr hit">ordered 2 · came 1</span><span class="flag">Short delivery · £38.50 to claim back</span></div>
+    <div class="ln"><b>Whole milk, 12 × 2L</b><span class="pr">£18.60</span></div>
+    <div class="ln"><b>Croissants, 48</b><span class="pr">£21.10 → £21.30</span></div>
+    <div class="acts" id="inv-btn" aria-live="polite"><button class="btn ghost full" type="button" data-act="check">Check this invoice</button></div>
+  </div>
+</div></div></section>
+
+<section><div class="wrap">
+  <h2>How did yesterday go?</h2>
+  <p class="mut">Takings, staff cost and what’s left, on your phone before you open.</p>
+  <div class="nums">
+    <div class="num"><span>Takings</span><b>£1,284</b></div>
+    <div class="num"><span>Staff</span><b>£498 · 39%</b></div>
+    <div class="num"><span>Stock used, est.</span><b>£352</b></div>
+    <div class="num"><span>Left</span><b>£434</b></div>
+  </div>
+  <p class="meta">Example figures, not a real cafe.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>You stay in charge</h2>
+  <ul class="trust">
+    <li><i>✓</i><span><b>Nothing goes out without your yes.</b> It writes the message; you press send.</span></li>
+    <li><i>✓</i><span><b>Works on your phone,</b> with the WhatsApp and email you already use.</span></li>
+    <li><i>✓</i><span><b>Starts with Square.</b> On another till? Join anyway and tell us which.</span></li>
+  </ul>
+</div></section>
+
+<section id="join"><div class="wrap"><div class="formwrap">
+  <p class="eyebrow">Be one of the first cafes to try it</p>
+  <div id="fw"></div>
+</div></div></section>
+
+<section id="privacy"><div class="wrap"><div class="formwrap">
+  <h2>Privacy</h2>
+  <p class="mut">Only the person building <span data-name>cafe agent</span> sees what you send. It is kept in a private spreadsheet.</p>
+  <ul class="mut">
+    <li>Kept: your name, cafe, town and email, and any answers you add.</li>
+    <li>Why: to email you when <span data-name>cafe agent</span> is ready, and to learn what to build.</li>
+    <li>How long: until launch plus 12 months, or sooner if you ask.</li>
+    <li>To see or delete what we hold, email <a href="mailto:contact@zazai.dev">contact@zazai.dev</a>.</li>
+  </ul>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Made by Abdulaziz Zazai</span>
+  <a href="/">zazai.dev</a>
+  <a href="#privacy">Privacy</a>
+</div></footer>
+
+<div class="sticky" id="sticky"><button class="btn full" type="button" data-go data-goatcounter-click="waitlist-sticky" data-goatcounter-title="Join the waitlist (sticky bar)" tabindex="-1">Join the waitlist</button></div>
+
+<script>
+(function () {
+  var NAME = "cafe agent"; /* the one place the name lives in the page; the head keeps its own copy */
+  /* Web app URL from the Apps Script deployment (see apps-script.gs). Empty until deployed. */
+  var ENDPOINT = "";
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  document.querySelectorAll("[data-name]").forEach(function (e) { e.textContent = NAME; });
+
+  function count(path, title) {
+    try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: path, title: title, event: true }); } catch (e) {}
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
+
+  /* Demos */
+  document.addEventListener("click", function (e) {
+    var g = e.target.closest("[data-go]");
+    if (g) {
+      var j = $("#join"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      j.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      setTimeout(function () { var f = $("#fw input[type=text]"); if (f) f.focus({ preventScroll: true }); }, reduce ? 0 : 400);
+      return;
+    }
+    var a = e.target.closest("[data-act]");
+    if (!a) return;
+    var act = a.dataset.act;
+    if (act === "sort") {
+      $("#cv-steps").innerHTML = '<div class="bub ag step-in"><span class="who">' + NAME + '</span>Priya is free and knows the till. Send her this?<div class="draft">Hi Priya, Jess can’t make it today. Could you do 8 till 2? Thanks, Sam</div><div class="row"><button class="btn" type="button" data-act="send">Send and update rota</button></div></div>';
+      $("#cv-btn").innerHTML = "";
+    } else if (act === "send") {
+      a.closest(".row").innerHTML = '<p class="ok step-in">Sent in WhatsApp. Shift moved to Priya in Square.</p>';
+    } else if (act === "check") {
+      $("#inv").classList.add("checked");
+      $("#inv-btn").innerHTML = '<button class="btn ghost full step-in" type="button" data-act="draft">Draft email to supplier</button>';
+    } else if (act === "draft") {
+      $("#inv-btn").innerHTML = '<div class="draft step-in">Hi, our oat milk went from £10.20 to £11.40 and the cups came short (ordered 2, got 1). Could you confirm the new price and send the missing box? Thanks, Sam</div>';
+    } else if (act === "skip") {
+      showDone();
+    } else if (act === "chip") {
+      a.parentNode.querySelectorAll(".chip").forEach(function (b) { b.setAttribute("aria-pressed", String(b === a && a.getAttribute("aria-pressed") !== "true")); });
+    }
+  });
+
+  /* Form */
+  var lead = {}, id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+  var fw = $("#fw");
+
+  function fld(l, i, t, a, e) {
+    return '<div class="fld"><label for="f-' + i + '">' + l + (e ? "" : ' <span class="hint">optional</span>') + '</label><input id="f-' + i + '" name="' + i + '" type="' + t + '" ' + a + (e ? ' required aria-describedby="e-' + i + '"' : "") + ">" + (e ? '<span class="err" id="e-' + i + '">' + e + "</span>" : "") + "</div>";
+  }
+  function ta(l, i) { return '<div class="fld"><label for="f-' + i + '">' + l + '</label><textarea id="f-' + i + '" name="' + i + '" enterkeyhint="next"></textarea></div>'; }
+  function chips(l, n, o) {
+    return '<div class="fld"><span class="lbl" id="l-' + n + '">' + l + '</span><div class="chips" role="group" aria-labelledby="l-' + n + '" data-chips="' + n + '">' + o.map(function (v) { return '<button type="button" class="chip" aria-pressed="false" data-act="chip">' + v + "</button>"; }).join("") + "</div></div>";
+  }
+  function step1() {
+    fw.innerHTML = '<div class="step-in"><div class="progress"><span>Step 1 of 2</span><i class="on"></i><i></i></div><h2 tabindex="-1">Join the waitlist</h2><p class="mut" style="margin-bottom:16px">We’ll email you when ' + NAME + ' is ready for your cafe.</p><form novalidate data-form="1">' +
+      fld("Your name", "nm", "text", 'autocomplete="name"', "Tell us what to call you") +
+      fld("Cafe name", "cafe", "text", 'autocomplete="organization"', "Which cafe is it?") +
+      fld("Town", "town", "text", 'autocomplete="address-level2"', "") +
+      fld("Email", "em", "email", 'autocomplete="email" inputmode="email" autocapitalize="none" enterkeyhint="go"', "Check the email; it needs an @") +
+      '<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
+      '<button class="btn full" type="submit">Join the waitlist</button><p class="priv">Only the person building ' + NAME + ' sees your details. We email you about it and nothing else. To be deleted, email contact@zazai.dev.</p></form></div>';
+  }
+  function step2(failed) {
+    fw.innerHTML = '<div class="step-in"><div class="progress"><span>Step 2 of 2</span><i class="on"></i><i class="on"></i></div><h2 tabindex="-1">You’re on the list, ' + esc(lead.n) + '</h2>' +
+      (failed ? '<p class="notice" role="alert" style="margin-bottom:12px">We couldn’t save your details just now. Send your answers anyway, or email contact@zazai.dev and we’ll add you.</p>' : "") +
+      '<p class="mut" style="margin-bottom:16px">Three questions about how it goes now. Real stories help us build the right thing. No need to name anyone.</p><form novalidate data-form="2">' +
+      ta("1. Think of the last time someone couldn’t come in. What did you do?", "q1") +
+      ta("2. Tell us about the last time a supplier put a price up or delivered short. How did you find out?", "q2") +
+      ta("3. What do you use now for rotas, stock and suppliers? Include anything you pay for.", "q3") +
+      chips("Sites", "sites", ["1", "2–3", "4+"]) + chips("Staff, including you", "staff", ["1–3", "4–9", "10–19", "20+"]) + chips("Till", "till", ["Square", "Other"]) +
+      '<div class="fld"><label for="f-ph">Phone <span class="hint">optional · happy to talk for 15 minutes?</span></label><input id="f-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>' +
+      '<button class="btn full" type="submit">Send answers</button><button class="skipbtn" type="button" data-act="skip">Skip for now</button></form></div>';
+  }
+  function showDone() {
+    fw.innerHTML = '<div class="done step-in"><div class="mark" aria-hidden="true">✓</div><h2 tabindex="-1">Thanks, ' + esc(lead.n) + '</h2><p class="mut">We’ll email you when ' + NAME + ' is ready for ' + esc(lead.c) + '. If you left a number, we may ring for a 15-minute chat.</p></div>';
+    $("h2", fw).focus();
+  }
+  function chosen(n) { var b = $('[data-chips="' + n + '"] [aria-pressed="true"]'); return b ? b.textContent : ""; }
+
+  /* Sends the lead and resolves true when the request left the browser. no-cors hides the reply, so a network error is the only failure we can see. */
+  function save(payload) {
+    var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    if (!ENDPOINT) { if (local) console.warn("cafe-agent: ENDPOINT is empty; lead not saved", payload); return Promise.resolve(local); }
+    return fetch(ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).then(function () { return true; }, function () { return false; });
+  }
+
+  document.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    if (f.dataset.form === "1") {
+      var ok = true, first = null;
+      ["nm", "cafe", "em"].forEach(function (n) {
+        var i = $("#f-" + n, f), v = i.value.trim(), bad = !v || (n === "em" && !/^\S+@\S+\.\S+$/.test(v));
+        i.closest(".fld").classList.toggle("bad", bad);
+        i.setAttribute("aria-invalid", String(bad));
+        if (bad) { ok = false; if (!first) first = i; }
+      });
+      if (!ok) { first.focus(); return; }
+      if (f.elements.website.value) { lead = { n: "friend", c: "your cafe" }; showDone(); return; }
+      lead = { n: $("#f-nm", f).value.trim().split(/\s+/)[0], full: $("#f-nm", f).value.trim(), c: $("#f-cafe", f).value.trim(), t: $("#f-town", f).value.trim(), e: $("#f-em", f).value.trim() };
+      count("waitlist-joined", "Joined the waitlist (step 1)");
+      var sent = save({ id: id, step: 1, name: $("#f-nm", f).value.trim(), cafe: lead.c, town: lead.t, email: lead.e, website: f.elements.website.value });
+      step2(false);
+      $("h2", fw).focus(); fw.scrollIntoView({ block: "start" });
+      sent.then(function (ok2) { if (!ok2 && $('[data-form="2"]')) { var n = document.createElement("p"); n.className = "notice"; n.setAttribute("role", "alert"); n.style.marginBottom = "12px"; n.textContent = "We couldn’t save your details just now. Send your answers anyway, or email contact@zazai.dev and we’ll add you."; $("h2", fw).after(n); } });
+      return;
+    }
+    var a = { q1: $("#f-q1").value.trim(), q2: $("#f-q2").value.trim(), q3: $("#f-q3").value.trim(), sites: chosen("sites"), staff: chosen("staff"), till: chosen("till"), phone: $("#f-ph").value.trim() };
+    if (a.q1 || a.q2 || a.q3 || a.sites || a.staff || a.till || a.phone) {
+      count("waitlist-answered", "Answered the questions (step 2)");
+      /* Step 2 repeats the step 1 fields so the sheet can add the row even if step 1 never arrived. */
+      save({ id: id, step: 2, name: lead.full, cafe: lead.c, town: lead.t, email: lead.e, q1: a.q1, q2: a.q2, q3: a.q3, sites: a.sites, staff: a.staff, till: a.till, phone: a.phone });
+    }
+    showDone();
+  });
+
+  /* Sticky join bar on phone: shows after the hero, hides while the form is on screen. */
+  var sticky = $("#sticky"), btn = $("button", sticky), hero = $(".hero"), join = $("#join"), pastHero = false, atJoin = false;
+  function paint() { var on = pastHero && !atJoin; sticky.classList.toggle("show", on); btn.tabIndex = on ? 0 : -1; }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) { pastHero = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; paint(); }).observe(hero);
+    new IntersectionObserver(function (en) { atJoin = en[0].isIntersecting; paint(); }).observe(join);
+  }
+
+  step1();
+})();
+</script>
+</body>
+</html>
