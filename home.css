@@ -1,5 +1,5 @@
 /* Home: Quiet layout. Motion values come from the approved home-preview settings. */
-.homepage{min-height:100svh;overflow:hidden}
+.homepage{min-height:100svh;overflow:hidden auto}
 .home{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px 96px}
 .home h1{margin:0;font-size:clamp(64px,19vw,150px);line-height:.95;font-weight:700;letter-spacing:-.04em}
 .line{margin:14px 0 0;font-size:clamp(18px,4.6vw,24px);color:var(--mute)}
@@ -18,6 +18,7 @@
 .ic:active .disc{transform:scale(.94)}
 .story{margin-top:36px;display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--mute);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 @media (hover:hover){.story:hover{color:var(--fg)}}
+.story+.story{margin-top:4px}
 
 /* Rise in: blur, fade and lift, 60 ms apart. */
 .r{opacity:0;filter:blur(6px);transform:translateY(8px);animation:rise 450ms var(--ease) calc(var(--i)*60ms + 80ms) forwards}
@@ -40,6 +41,8 @@
 @keyframes spin{to{transform:rotate(360deg)}}
 #ostars circle{fill:var(--mute);animation:tw 4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.25}50%{opacity:.9}}
+.warp{transform-origin:500px 500px}
+.warp line{stroke:var(--mute);stroke-width:2;stroke-linecap:round}
 
 /* Reduced motion: entrances become 200 ms fades; side art holds still. */
 @media (prefers-reduced-motion:reduce){

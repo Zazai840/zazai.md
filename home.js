@@ -27,6 +27,40 @@
   });
   paint();
 
+  // Projects: the stars stretch into a warp, then the page loads.
+  var go = document.getElementById('projects-link'), warp = document.getElementById('warp'), lines = '', exit = [];
+  for (var j = 0; j < 36; j++) {
+    var a = j / 36 * Math.PI * 2, c = Math.cos(a), n = Math.sin(a);
+    lines += '<line x1="' + (500 + c * 120).toFixed(0) + '" y1="' + (500 + n * 120).toFixed(0) + '" x2="' + (500 + c * 520).toFixed(0) + '" y2="' + (500 + n * 520).toFixed(0) + '"/>';
+  }
+  warp.innerHTML = lines;
+  function play(el, frames, opts) { opts.fill = 'both'; var an = el.animate(frames, opts); exit.push(an); return an; }
+  go.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !document.body.animate) return;
+    e.preventDefault();
+    if (exit.length) return;
+    var orbit = document.getElementById('orbit'), last;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      play(orbit, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
+      last = play(document.querySelector('.home'), [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
+    } else {
+      [].forEach.call(document.querySelectorAll('.home .r'), function (el, i) {
+        play(el, [{ opacity: 1, filter: 'none', transform: 'none' }, { opacity: 0, filter: 'blur(6px)', transform: 'translateY(-8px)' }], { duration: 220, delay: i * 20, easing: 'cubic-bezier(.4,0,1,1)' });
+      });
+      [].forEach.call(orbit.querySelectorAll('.ring'), function (el) { play(el, [{ opacity: 0.7 }, { opacity: 0 }], { duration: 200 }); });
+      play(warp, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 0.9, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.6)' }], { duration: 420, easing: 'cubic-bezier(.5,0,.9,.5)' });
+      last = play(orbit, [{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 60 });
+    }
+    last.onfinish = function () { location.href = go.href; };
+  });
+  // The back button can restore this page mid-exit (blank) and with the old theme.
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    exit.forEach(function (an) { an.cancel(); }); exit = [];
+    try { root.setAttribute('data-theme', localStorage.getItem('zazai-theme') === 'ink' ? 'ink' : 'paper'); } catch (err) {}
+    paint();
+  });
+
   // Email copies the address; if the browser refuses, fall back to the mail app.
   var mail = document.getElementById('mail'), toast = document.getElementById('toast'), msg = document.getElementById('toastmsg'), t;
   function done(text) {
