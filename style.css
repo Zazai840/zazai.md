@@ -91,17 +91,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:
 .term div{opacity:0;transition:opacity .2s}.term div.on{opacity:1}
 .term .ok{color:#69b488}.term .pr{color:var(--acc)}
 svg.flow text,svg.dots text{font-family:"Bricolage",system-ui,sans-serif;font-weight:600}
-.bars{display:flex;gap:14px;align-items:flex-end;height:130px}
-.bar{width:62px;text-align:center;font-size:13px;color:var(--mute)}
-.bar .t{height:100px;background:var(--card);border:1px solid var(--line);border-radius:8px;position:relative;overflow:hidden;margin-bottom:6px}
-.bar .f{position:absolute;inset:0;background:var(--fg);transform-origin:bottom;transition:transform .2s var(--ease),background .2s}
-.bar .f.low{background:var(--acc)}
 .big{font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1}
 .big .ser{font-size:.8em}
-.row{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
-.pill{display:inline-block;font-size:14px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-top:8px;opacity:0;transition:opacity .2s}
-.pill.ok{border-color:var(--ok);color:var(--ok)}
-.pill.on{opacity:1}
 .stamps{display:flex;gap:18px;flex-wrap:wrap}
 .stamp{border:3px solid var(--acct);color:var(--acct);padding:10px 16px;font-size:20px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;opacity:0;transform:scale(1.25) rotate(-8deg);transition:opacity .2s var(--ease),transform .25s var(--ease)}
 .stamp.on{opacity:1;transform:scale(1) rotate(-4deg)}
@@ -177,7 +168,7 @@ svg.flow text,svg.dots text{font-family:"Bricolage",system-ui,sans-serif;font-we
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .w{transition:none}.cue i{animation:none}
-  .top,.count,.dock,.dock button,.prog i,.tophire,.theme,.stamp,.hire,.t-num .plus,.term div,.bar .f,.pill,.big.first{transition:none}
+  .top,.count,.dock,.dock button,.prog i,.tophire,.theme,.stamp,.hire,.t-num .plus,.term div,.big.first{transition:none}
 }
 .ch.space .stk{justify-content:flex-start}
 .hl .w{white-space:nowrap}

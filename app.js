@@ -267,7 +267,7 @@
       if (!near) return;
       var k = sec.getAttribute('data-k');
       if (sec.hasAttribute('data-pin')) {
-        // Pinned chapters (10, 11, 12) run their own progress from top to release; their
+        // Pinned chapters (9, 10, 11) run their own progress from top to release; their
         // headline words light on the way in, before the chapter pins.
         PIN[k](cl((st - top) / (h - vh)));
         var wr = cl((st - top + vh * .6) / (vh * .6 + (h - vh) * .1));
@@ -294,14 +294,6 @@
         var q2 = cl((pv - .15) / .45);
         sec.querySelectorAll('.draw path').forEach(function (pa) { pa.style.strokeDasharray = '1'; pa.style.strokeDashoffset = 1 - q2; });
         sec.querySelector('.land').setAttribute('opacity', q2 >= 1 ? 1 : 0);
-      }
-      if (k === 'cafe') {
-        var lv = [.9, .75, .8];
-        sec.querySelectorAll('.bar .f').forEach(function (f, m) {
-          var v = pv < .55 ? lv[m] - cl(pv / .55) * (lv[m] - .12 - m * .03) : .92;
-          f.style.transform = 'scaleY(' + v.toFixed(3) + ')'; f.classList.toggle('low', v < .3);
-        });
-        document.getElementById('reorder').classList.toggle('on', pv > .55);
       }
       if (k === 'edtech') sec.querySelectorAll('.stamp').forEach(function (e, m) { e.classList.toggle('on', pv > .3 + m * .2); });
       if (k === 'degree') {
