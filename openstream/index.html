@@ -19,6 +19,7 @@
   --line: #D9D2C2; --line-hi: #8F8672;
   --fg: #2B2822; --fg-hi: #1C1913; --muted: #5A5448; --faint: #675F50;
   --acc: #2B4C8C; --btn: #2B4C8C; --on-btn: #fff; --acc-tint: #DDE5F3; --ok: #2F6B3F;
+  --term-bg: #1D1C1A; --term-fg: #E9E4D8; --term-acc: #9DB4E8;
   --serif: ui-serif, "New York", Georgia, serif;
   --sans: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
@@ -35,7 +36,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
 body { margin: 0; background: var(--ground); color: var(--fg); font: 15px/1.55 var(--sans); }
 h1, h2, h3 { font-family: var(--serif); color: var(--fg-hi); font-weight: 600; margin: 0; text-wrap: balance; }
 h1 { font-size: 34px; line-height: 1.12; letter-spacing: -0.01em; }
@@ -43,6 +44,9 @@ h2 { font-size: 24px; line-height: 1.2; margin-bottom: 16px; }
 h3 { font-size: 17px; }
 p { margin: 0; }
 a { color: var(--acc); }
+a:active { opacity: 0.7; }
+a, button { touch-action: manipulation; }
+button { user-select: none; -webkit-user-select: none; }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .mut { color: var(--muted); }
 .sm { font-size: 13px; }
@@ -55,7 +59,7 @@ a { color: var(--acc); }
 .brand { display: flex; gap: 8px; align-items: center; font: 600 18px var(--serif); color: var(--fg-hi); }
 .brand svg { width: 22px; height: 22px; color: var(--acc); }
 .ghl { color: var(--fg); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 14px; }
-.ghl:hover { color: var(--acc); }
+@media (hover: hover) and (pointer: fine) { .ghl:hover { color: var(--acc); } .apps button:hover { color: var(--fg-hi); } }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 7px; background: var(--btn); color: var(--on-btn); font: 600 15px var(--sans); text-decoration: none; border: 0; cursor: pointer; transition: transform 120ms var(--ease); }
 .btn:active { transform: scale(0.97); }
@@ -68,15 +72,33 @@ section { padding: 36px 0; border-top: 1px solid var(--line); }
 .lead { font-size: 17px; color: var(--muted); margin-top: 12px; }
 
 /* Hold to try */
-.win { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-top: 24px; overflow: hidden; }
-.win .bar { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.apps { display: flex; gap: 4px; padding: 4px; margin-top: 24px; background: var(--inset); border-radius: 10px; }
+.apps button { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font: 600 13px var(--sans); cursor: pointer; transition: transform 120ms var(--ease); }
+.apps button:active { transform: scale(0.97); }
+.apps button[aria-selected="true"] { background: var(--surface); color: var(--fg-hi); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
+.win { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-top: 8px; overflow: hidden; }
+.win .bar { display: flex; gap: 6px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 .win .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; }
-.doc { padding: 16px; min-height: 96px; }
+.win .bar span { margin-left: 8px; font-size: 12px; line-height: 1; color: var(--faint); }
+/* One height for all four apps and their typed text, so the hold button never moves under a finger. */
+.doc { padding: 16px; min-height: 160px; }
+.doc:focus-visible { outline-offset: -4px; }
+.typed { white-space: pre-line; }
+.mailh { font-size: 13px; color: var(--faint); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 8px; }
+.who { font-weight: 600; color: var(--fg-hi); }
+.compose { margin-top: 12px; padding: 8px 10px; min-height: 44px; border: 1px solid var(--line-hi); border-radius: 7px; }
+.term { background: var(--term-bg); color: var(--term-fg); font: 13px/1.7 var(--mono); }
+.term .caret { background: var(--term-acc); }
+.said { min-height: 3.1em; margin-top: 8px; font-size: 13px; font-style: italic; color: var(--faint); text-align: center; text-wrap: balance; }
+.badge { width: fit-content; min-height: 28px; margin: 8px auto 0; padding: 4px 12px; border-radius: 14px; background: var(--inset); color: var(--muted); font-size: 12px; line-height: 20px; text-align: center; opacity: 0; transform: translateY(4px); }
+.badge.on { opacity: 1; transform: none; transition: opacity 180ms var(--ease), transform 180ms var(--ease); }
+.badge b { color: var(--ok); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--acc); vertical-align: -0.18em; margin-left: 1px; }
-.pillrow { display: flex; justify-content: center; align-items: center; height: 44px; margin-top: 12px; }
+.pillrow { display: flex; justify-content: center; align-items: center; height: 44px; }
 .pill { min-width: 132px; height: 36px; padding: 0 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line-hi); display: flex; align-items: center; justify-content: center; gap: 3px; font-size: 13px; color: var(--muted); opacity: 0; transform: scale(0.96); transition: opacity 150ms var(--ease), transform 150ms var(--ease); }
 .pill.on { opacity: 1; transform: scale(1); }
-.pill b { display: block; width: 3px; height: 6px; border-radius: 2px; background: var(--acc); transition: height 90ms linear; }
+.pill b { display: block; width: 3px; height: 26px; border-radius: 2px; background: var(--acc); transform: scaleY(0.23); transition: transform 90ms linear; }
 .hold { width: 100%; margin-top: 8px; background: var(--surface); color: var(--fg-hi); border: 1px solid var(--line-hi); gap: 10px; user-select: none; -webkit-user-select: none; touch-action: none; -webkit-touch-callout: none; }
 .hold[aria-pressed="true"] { background: var(--acc-tint); }
 kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; background: var(--inset); color: var(--fg); }
@@ -117,14 +139,15 @@ footer span { display: inline-flex; align-items: center; min-height: 44px; }
   .wrap { padding: 0 48px; }
   h1 { font-size: 48px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-  .win { margin-top: 0; }
+  .apps { margin-top: 0; }
   .hero { padding: 64px 0; }
   section { padding: 56px 0; }
   .steps { grid-template-columns: repeat(3, 1fr); }
   .tiles { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .pill, .pill b { transition: none; }
+  html { scroll-behavior: auto; }
+  .btn, .pill, .pill b, .apps button, .badge.on { transition: none; }
 }
 </style>
 <script data-goatcounter="https://zazai840.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -145,14 +168,37 @@ footer span { display: inline-flex; align-items: center; min-height: 44px; }
     <p class="meta">Apple Silicon · macOS 14+ · MIT licence</p>
   </div>
   <div>
-    <div class="win" role="img" aria-label="A sample note. Hold the button below to see text typed in.">
-      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="doc" aria-hidden="true">Notes for Friday<br><span id="typed"></span><span class="caret"></span></div>
+    <div class="apps" role="tablist" aria-label="Try it in">
+      <button type="button" role="tab" id="tab-notes" aria-controls="app-notes" aria-selected="true">Notes</button>
+      <button type="button" role="tab" id="tab-mail" aria-controls="app-mail" aria-selected="false" tabindex="-1">Mail</button>
+      <button type="button" role="tab" id="tab-slack" data-title="Slack · #design" aria-controls="app-slack" aria-selected="false" tabindex="-1">Slack</button>
+      <button type="button" role="tab" id="tab-terminal" aria-controls="app-terminal" aria-selected="false" tabindex="-1">Terminal</button>
     </div>
+    <div class="win">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span id="wintitle">Notes</span></div>
+      <div class="doc" id="app-notes" role="tabpanel" aria-labelledby="tab-notes" tabindex="0"
+        data-said="um so lunch at one works I’ll bring the slides uh the room is booked see you there"
+        data-out="Lunch at one works. I’ll bring the slides.&#10;&#10;The room is booked. See you there."
+        data-note="Paragraph break typed, filler words tidied">Notes for Friday<br><span class="typed"></span><span class="caret" aria-hidden="true"></span></div>
+      <div class="doc" id="app-mail" role="tabpanel" aria-labelledby="tab-mail" tabindex="0" hidden
+        data-said="um hi Sam the notes look good uh I added two points can you check them thanks"
+        data-out="Hi Sam. The notes look good. I added two points. Can you check them? Thanks."
+        data-note="Break held back until you allow Mail in Settings"><div class="mailh">To: Sam · Re: Friday</div><span class="typed"></span><span class="caret" aria-hidden="true"></span></div>
+      <div class="doc" id="app-slack" role="tabpanel" aria-labelledby="tab-slack" tabindex="0" hidden
+        data-said="uh yes they are in have a look um the dark ones come next tell me what you think"
+        data-out="Yes they are in. Have a look. The dark ones come next. Tell me what you think."
+        data-note="Break held back, so nothing sends half-typed"><div><span class="who">Sam</span> Are the new icons in?</div><div class="compose"><span class="typed"></span><span class="caret" aria-hidden="true"></span></div></div>
+      <div class="doc term" id="app-terminal" role="tabpanel" aria-labelledby="tab-terminal" tabindex="0" hidden
+        data-said="um fix the login timeout it signed people out uh add a test update the notes"
+        data-out="Fix the login timeout. It signed people out. Add a test. Update the notes."
+        data-note="Break held back, so nothing runs half-typed">~/openstream % git commit -m "<span class="typed"></span><span class="caret" aria-hidden="true"></span>"</div>
+    </div>
+    <p class="said" id="said"></p>
     <div class="pillrow"><div class="pill" id="pill" aria-hidden="true"></div></div>
     <button class="btn hold" id="hold" type="button" aria-pressed="false">Hold to try <kbd>⌥ Option</kbd></button>
     <p class="demo-hint">A drawn demo. Nothing is recorded.</p>
-    <p class="demo-hint" id="live" role="status"></p>
+    <p class="badge" id="badge" aria-hidden="true"></p>
+    <p class="sr" id="live" role="status"></p>
   </div>
 </div></div></section>
 
@@ -222,26 +268,61 @@ footer span { display: inline-flex; align-items: center; min-height: 44px; }
 (function () {
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var pill = document.getElementById("pill"), hold = document.getElementById("hold");
-  var typed = document.getElementById("typed"), live = document.getElementById("live");
-  var line = "Lunch at one works. I will bring the slides.";
+  var said = document.getElementById("said"), badge = document.getElementById("badge"), live = document.getElementById("live");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("[role=tab]"));
+  var panel = document.getElementById("app-notes");
   var bars = [], timer = null, typeT = null;
   for (var i = 0; i < 11; i++) bars.push(document.createElement("b"));
+
+  function reset() {
+    clearTimeout(typeT); clearInterval(timer);
+    hold.setAttribute("aria-pressed", "false");
+    pill.classList.remove("on"); badge.classList.remove("on");
+    said.textContent = badge.textContent = live.textContent = "";
+    panel.querySelector(".typed").textContent = "";
+  }
+  function select(tab) {
+    reset();
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    panel = document.getElementById(tab.getAttribute("aria-controls"));
+    document.getElementById("wintitle").textContent = tab.dataset.title || tab.textContent;
+  }
+  tabs.forEach(function (t, n) {
+    t.addEventListener("click", function () { select(t); });
+    t.addEventListener("keydown", function (e) {
+      var to = { ArrowLeft: n - 1, ArrowRight: n + 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      var next = tabs[(to + tabs.length) % tabs.length];
+      select(next); next.focus();
+    });
+  });
 
   function down(e) {
     if (e) e.preventDefault();
     if (hold.getAttribute("aria-pressed") === "true") return;
-    clearTimeout(typeT); clearInterval(timer);
+    reset();
     hold.setAttribute("aria-pressed", "true");
+    said.textContent = "“" + panel.dataset.said + "”";
     pill.textContent = "";
     if (reduce) { pill.textContent = "Listening…"; }
     else {
       bars.forEach(function (b) { pill.appendChild(b); });
       timer = setInterval(function () {
-        bars.forEach(function (b) { b.style.height = (4 + Math.random() * 22) + "px"; });
+        bars.forEach(function (b) { b.style.transform = "scaleY(" + (4 + Math.random() * 22) / 26 + ")"; });
       }, 90);
     }
     pill.classList.add("on");
-    live.textContent = "";
+  }
+  function landed() {
+    var check = document.createElement("b");
+    check.textContent = "✓ ";
+    badge.append(check, panel.dataset.note);
+    badge.classList.add("on");
   }
   function up() {
     if (hold.getAttribute("aria-pressed") !== "true") return;
@@ -249,14 +330,15 @@ footer span { display: inline-flex; align-items: center; min-height: 44px; }
     clearInterval(timer);
     pill.textContent = "Transcribing…";
     typeT = setTimeout(function () {
+      var typed = panel.querySelector(".typed"), line = panel.dataset.out;
       pill.classList.remove("on");
-      live.textContent = "Typed: " + line;
-      if (reduce) { typed.textContent = line; return; }
-      var j = 0; typed.textContent = "";
-      (function t() { typed.textContent = line.slice(0, ++j); if (j < line.length) typeT = setTimeout(t, 18); })();
+      live.textContent = "Typed: " + line + " " + panel.dataset.note + ".";
+      if (reduce) { typed.textContent = line; landed(); return; }
+      var j = 0;
+      (function t() { typed.textContent = line.slice(0, ++j); if (j < line.length) typeT = setTimeout(t, 18); else landed(); })();
     }, 260);
   }
-  hold.addEventListener("pointerdown", down);
+  hold.addEventListener("pointerdown", function (e) { if (e.button === 0) down(e); });
   window.addEventListener("pointerup", up);
   window.addEventListener("pointercancel", up);
   hold.addEventListener("keydown", function (e) { if (!e.repeat && (e.key === " " || e.key === "Enter")) down(e); });
