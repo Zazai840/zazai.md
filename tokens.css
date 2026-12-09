@@ -55,8 +55,8 @@ h2{font-size:28px;font-weight:700;line-height:1.15}
 }
 
 /* Motion: presses dip and spring back; one link tilts every 4 s (nudge). The dip uses `scale`, a property of its own, so the hop and nudge transforms never override it. */
-.btn,.tabs a,.bar nav a,.tbtn,.tl,.rows a,.icons a{transition:scale 320ms var(--spring)}
-.btn:active,.tabs a:active,.bar nav a:active,.tbtn:active,.tl:active,.rows a:active,.icons a:active{scale:.97;transition-duration:120ms}
+.btn,.tabs a,.bar nav a,.tbtn,.tl,.rows a,.icons a,.prow .head{transition:scale 320ms var(--spring)}
+.btn:active,.tabs a:active,.bar nav a:active,.tbtn:active,.tl:active,.rows a:active,.icons a:active,.prow .head:active{scale:.97;transition-duration:120ms}
 .hop{animation:hop 4s var(--spring) 1.2s infinite}
 @keyframes hop{0%,82%,100%{transform:none}88%{transform:translateY(-8px) rotate(-2deg)}94%{transform:translateY(0) rotate(1deg)}}
 .nudge{animation:nudge 700ms var(--spring)}
@@ -65,6 +65,6 @@ h2{font-size:28px;font-weight:700;line-height:1.15}
 /* Reduced motion: all movement stops; stars keep fading. */
 @media (prefers-reduced-motion:reduce){
   .hop,.nudge{animation:none}
-  .btn,.tabs a,.bar nav a,.tbtn,.tl,.rows a,.icons a{transition:none}
-  .btn:active,.tabs a:active,.bar nav a:active,.tbtn:active,.tl:active,.rows a:active,.icons a:active{scale:none}
+  .btn,.tabs a,.bar nav a,.tbtn,.tl,.rows a,.icons a,.prow .head{transition:none}
+  .btn:active,.tabs a:active,.bar nav a:active,.tbtn:active,.tl:active,.rows a:active,.icons a:active,.prow .head:active{scale:none}
 }

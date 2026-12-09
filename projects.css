@@ -1,54 +1,13 @@
-/* Projects: constellation layout. The art is a square; the text starts below its lowest star (76% down). */
-.projects{--art:min(110vw,540px,var(--vh)*.9);position:relative;min-height:var(--vh);overflow:hidden}
-.constellation{position:absolute;top:30px;left:calc(50% - var(--art)/2);width:var(--art);height:var(--art);overflow:visible;pointer-events:none}
-.back{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));z-index:2;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;color:var(--fg);font-weight:750;font-size:22px;letter-spacing:-.02em;text-decoration:none}
-.pbody{position:relative;z-index:1;max-width:518px;margin:0 auto;padding:calc(var(--art)*.764 + 24px) 24px max(96px,calc(env(safe-area-inset-bottom) + 76px))}
-.pbody h1{margin:0;font-size:clamp(44px,12vw,72px);line-height:1;font-weight:750;letter-spacing:-.03em}
-.entries{list-style:none;margin:26px 0 0;padding:0;overflow-wrap:anywhere}
-.entries li+li{margin-top:48px}
-.num{margin:0;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--mute)}
-.entries h2{margin:6px 0 0;font-size:min(30px,12vw);line-height:1.1;font-weight:750;letter-spacing:-.03em;color:var(--acct)}
-.copy{margin:12px 0 0;line-height:1.55;text-wrap:pretty}
-.go{margin-top:20px;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:700;text-decoration:none;transition:transform 160ms var(--ease)}
-.go span{transition:transform 160ms var(--ease)}
-.go:active{transform:scale(.97)}
-@media (hover:hover){.go:hover span{transform:translateX(3px)}}
-
-@media (min-width:1024px){
-  .projects{--art:min(560px,46vw);max-width:1200px;margin:0 auto;overflow:visible}
-  .constellation{top:50px;left:auto;right:30px}
-  .back{left:28px;top:20px}
-  .pbody{max-width:558px;margin:0;padding:150px 0 96px 88px}
-}
-
-.theme{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:5;background:var(--bg)}
-
-/* Entrance: lines draw, stars pop, then the text rises 60 ms apart. `backwards` leaves no held style, so :active still works. */
-.r{animation:rise 450ms var(--ease) calc(var(--i)*60ms + 220ms) backwards}
-@keyframes rise{from{opacity:0;filter:blur(6px);transform:translateY(8px)}}
-.cl{fill:none;stroke:var(--dot);stroke-width:1.5;stroke-dasharray:1;animation:draw 600ms cubic-bezier(.65,0,.35,1) calc(var(--i)*90ms + 120ms) backwards}
-@keyframes draw{from{stroke-dashoffset:1}}
-.node,.lit{transform-box:fill-box;transform-origin:center;animation:pop 380ms var(--ease) calc(var(--i)*50ms + 60ms) backwards}
-@keyframes pop{from{opacity:0;transform:scale(.4)}}
-.clabel{animation:fade 300ms var(--ease) 700ms backwards}
-@keyframes fade{from{opacity:0}}
-
-.node{fill:var(--bg);stroke:var(--mute);stroke-width:2}
-.lit{fill:var(--acc)}
-.halo{fill:none;stroke:var(--acc);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:halo 3.2s var(--ease) 700ms infinite}
-@keyframes halo{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
-.clabel{fill:var(--fg);font-size:22px;font-weight:700}
-.clabel.next{fill:var(--mute);font-size:18px;font-weight:600}
-.float{animation:float 9s ease-in-out infinite alternate}
-@keyframes float{from{transform:translate(-8px,6px)}to{transform:translate(8px,-6px)}}
-#cstars circle{fill:var(--mute);animation:tw 4s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:.25}50%{opacity:.9}}
-
-/* Reduced motion: one 200 ms fade, art holds still. */
-@media (prefers-reduced-motion:reduce){
-  .projects{animation:fade 200ms linear}
-  .r,.cl,.node,.lit,.clabel,.float,#cstars circle,.halo{animation:none}
-  #cstars circle{opacity:.6}
-  .go,.go span{transition:none}
-  .go:active,.go:hover span{transform:none}
-}
+/* Projects: one airy row per project. Shared values live in tokens.css. */
+.projects{flex:1 0 auto;width:100%;max-width:960px;margin:0 auto;padding:72px var(--gutter) 24px}
+.prow{list-style:none;margin:var(--gap) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--gap)}
+.prow .head{display:flex;align-items:center;gap:16px;min-height:var(--row);text-decoration:none;border-radius:var(--rounded)}
+.tile{flex:none;width:56px;height:56px;border-radius:var(--rounded);background:var(--surface);display:grid;place-items:center}
+.tile svg{width:32px;height:32px}
+.prow b{display:block;font-size:18px}
+.prow small{display:block;color:var(--muted);font-size:14px}
+.pitch{color:var(--muted);max-width:60ch;margin-top:8px}
+.prow .btn{margin-top:var(--gap)}
+@media (max-width:767px){.prow .btn{width:100%;min-height:56px;font-size:17px}}
+@media (min-width:768px){.projects{padding-top:48px}}
+@media (min-width:768px){.tbtn-phone{display:none}}

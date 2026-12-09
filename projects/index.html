@@ -5,54 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Projects · Zazai</title>
 <meta name="description" content="Things Zazai has built, starting with OpenStream: free dictation for your Mac.">
-<meta name="theme-color" content="#eef2f7">
+<meta name="theme-color" content="#F3F4FF">
 <meta property="og:title" content="Projects · Zazai">
 <meta property="og:description" content="Things Zazai has built, starting with OpenStream: free dictation for your Mac.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1a2b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffb703'/%3E%3C/svg%3E">
-<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('zazai-theme')==='ink'?'ink':'paper')}catch(e){document.documentElement.setAttribute('data-theme','paper')}</script>
-<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var s=localStorage.getItem('zazai-theme');if(s)document.documentElement.setAttribute('data-theme',s==='ink'?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/projects.css">
 <script data-goatcounter="https://zazai840.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<main class="projects" id="projects">
-  <svg class="constellation" viewBox="0 0 600 600" aria-hidden="true">
-    <g id="cstars"></g>
-    <g class="float">
-      <path class="cl" style="--i:0" pathLength="1" d="M150 380 L250 300 L360 330"/>
-      <path class="cl" style="--i:1" pathLength="1" d="M360 330 L470 210 L520 300"/>
-      <path class="cl" style="--i:2" pathLength="1" d="M250 300 L230 170 L360 120"/>
-      <circle class="node" style="--i:0" cx="150" cy="380" r="7"/>
-      <circle class="node" style="--i:1" cx="250" cy="300" r="6"/>
-      <circle class="node" style="--i:2" cx="470" cy="210" r="6"/>
-      <circle class="node" style="--i:3" cx="520" cy="300" r="5"/>
-      <circle class="node" style="--i:4" cx="230" cy="170" r="5"/>
-      <circle class="node" style="--i:5" cx="360" cy="120" r="6"/>
-      <circle class="halo" cx="360" cy="330" r="16"/>
-      <circle class="lit" style="--i:6" cx="360" cy="330" r="14"/>
-      <text class="clabel" x="386" y="364">OpenStream</text>
-      <text class="clabel next" x="60" y="372">next…</text>
-    </g>
-  </svg>
-
-  <a class="back r" id="back" style="--i:0" href="/"><span aria-hidden="true">←</span> zazai</a>
-
-  <div class="pbody">
-    <h1 class="r" style="--i:1">Projects</h1>
-    <ol class="entries">
-      <li>
-        <article>
-          <p class="num r" style="--i:2">01 · MAC APP</p>
-          <h2 class="r" style="--i:3">OpenStream</h2>
-          <p class="copy r" style="--i:4">Hold a key. Talk. Let go. OpenStream types what you said wherever your cursor is, in about a second. Most dictation apps send your voice to a server and bill you monthly. This one stays on your Mac and costs nothing. Free, open source, and a bit addictive.</p>
-          <div class="r" style="--i:5"><a class="go" href="/openstream/">See OpenStream <span aria-hidden="true">→</span></a></div>
-        </article>
-      </li>
-    </ol>
-  </div>
+<header class="bar"><b>Zazai</b><nav aria-label="Main"><a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/story/">Story</a></nav><button class="tbtn" type="button" aria-label="Switch to dark"></button></header>
+<button class="tbtn tbtn-phone" type="button" aria-label="Switch to dark"></button>
+<main class="projects">
+  <h1>Projects</h1>
+  <ul class="prow">
+    <li>
+      <a class="head" href="/openstream/">
+        <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path stroke-width="2" d="M6 12q3 -5.2 6 0t6 0"/></svg></span>
+        <span><b>OpenStream</b><small>Mac app</small></span>
+      </a>
+      <p class="pitch">Hold a key. Talk. Let go. OpenStream types what you said wherever your cursor is, in about a second. Most dictation apps send your voice to a server and bill you monthly. This one stays on your Mac and costs nothing. Free, open source, and a bit addictive.</p>
+      <a class="btn hop" data-goatcounter-click="projects-email" data-goatcounter-title="Email" href="mailto:contact@zazai.dev">Get in touch</a>
+    </li>
+  </ul>
 </main>
-<button type="button" id="theme" class="theme" aria-label="Switch to ink"></button>
+<nav class="tabs" aria-label="Main"><a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/story/">Story</a></nav>
+<script src="/theme.js"></script>
 <script src="/projects.js"></script>
 </body>
 </html>
