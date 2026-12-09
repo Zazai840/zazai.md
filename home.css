@@ -19,10 +19,30 @@
 @keyframes tw{0%,100%{opacity:.25}50%{opacity:.9}}
 .astro{left:50%;top:24px;width:200px;height:234px;margin-left:-100px}
 .planet{right:-50px;bottom:0;width:120px;height:120px}
-.fl{animation:fl 6s ease-in-out infinite alternate}
+.fl{animation:fl 7s ease-in-out infinite alternate}
 @keyframes fl{from{transform:translate(0,-6px) rotate(-3deg)}to{transform:translate(-8px,8px) rotate(3deg)}}
-.arm{transform-origin:80px 64px;animation:wave 2.4s ease-in-out infinite}
-@keyframes wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-18deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-14deg)}}
+.spin{transform-origin:60px 83px}
+.torso,.eyes{transform-box:fill-box;transform-origin:center}
+.torso{animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.025,1.04)}}
+.head{transform-origin:60px 66px;animation:tilt 7s ease-in-out infinite alternate}
+@keyframes tilt{from{transform:rotate(4deg)}to{transform:rotate(-5deg)}}
+.eyes{animation:blink 5.3s ease-in-out infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.glint{opacity:0;animation:glint 7s ease-in-out infinite}
+@keyframes glint{0%,70%,100%{opacity:0;transform:translateX(0)}78%{opacity:.8}86%{opacity:0;transform:translateX(14px)}}
+.legl,.legr{animation:leg 3.4s ease-in-out infinite alternate}
+.legl{transform-origin:50px 104px}
+.legr{transform-origin:70px 104px;animation-delay:-1.7s}
+@keyframes leg{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.arml{transform-origin:40px 66px;animation:armsway 4.1s ease-in-out infinite alternate}
+@keyframes armsway{from{transform:rotate(-6deg)}to{transform:rotate(10deg)}}
+.tether{transform-origin:70px 96px;animation:tether 5s ease-in-out infinite alternate}
+@keyframes tether{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.arm{transform-origin:80px 64px;animation:wave 7s ease-in-out infinite}
+@keyframes wave{0%,82%,100%{transform:rotate(0)}88%{transform:rotate(-18deg)}94%{transform:rotate(6deg)}97%{transform:rotate(-14deg)}}
+.tap{fill:var(--muted);opacity:0}
+@media (pointer:fine){.astro{cursor:pointer}}
 .heart{fill:var(--muted);animation:heart 3.9s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes heart{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:.9}100%{opacity:0;transform:translateY(-34px) scale(1)}}
 .rot{transform-origin:0 0;animation:spin 40s linear infinite}
@@ -48,6 +68,6 @@
 
 /* Reduced motion: the astronaut and planet hold still; stars keep fading. */
 @media (prefers-reduced-motion:reduce){
-  .fl,.arm,.heart,.rot{animation:none}
+  .fl,.arm,.heart,.rot,.torso,.head,.eyes,.glint,.legl,.legr,.arml,.tether{animation:none}
   .heart{opacity:0}
 }
