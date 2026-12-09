@@ -100,6 +100,7 @@ components:
 - The main button hops 8px with a slight tilt every {motion.hop-every}. [A29]
 - Pressed items dip to {motion.press-scale} and spring back. [A40]
 - Every {motion.nudge-every} one link tilts and settles. [A40]
+- Story page bars: the top bar (wide) and the bottom tabs (phone) slide away on {motion.spring} over 320ms after 64px of scrolling down, and return on scrolling up or near the top; under reduced motion they cut. [A41]
 - Reduced motion: all movement stops and stars keep fading. [A37]
 - No identical fade-in on every element: the spring pop-in on load is dropped and only the button hop stays. [A32]
 

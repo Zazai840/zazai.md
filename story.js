@@ -231,7 +231,7 @@
   var PIN = { fde: fdeFrame, open: openFrame, noszn: noszFrame };
 
   // ---- scroll loop
-  var ticking = false;
+  var ticking = false, lastY = window.scrollY, away = false;
   function measure() {
     var y = window.scrollY;
     tops = secs.map(function (s) { return s.getBoundingClientRect().top + y; });
@@ -306,6 +306,11 @@
       if (k === 'paper') { var q5 = cl((pv - .1) / .5); wave('w1', 0, q5); wave('w2', 2.094, q5); wave('w3', 4.189, q5); }
     });
     cur = c;
+    // Hide: the bars slide away on scroll down past 64 px and return on scroll up (jitter under 6 px ignored).
+    var dy = st - lastY;
+    if (st <= 64) away = false; else if (dy > 6) away = true; else if (dy < -6) away = false;
+    if (Math.abs(dy) > 6 || st <= 64) lastY = st;
+    topbar.classList.toggle('away', away); tabbar.classList.toggle('away', away);
     var ck = secs[u].getAttribute('data-k');
     var night = ck === 'degree' || ck === 'open';
     [topbar, tabbar, dock].concat(tbtns).forEach(function (n) { n.classList.toggle('space', night); });
@@ -315,6 +320,8 @@
     countEl.textContent = (c < 10 ? '0' : '') + c + ' of ' + (secs.length - 1);
   }
   function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  // A keyboard user tabbing into a hidden bar brings it back.
+  [topbar, tabbar].forEach(function (b) { b.addEventListener('focusin', function () { away = false; lastY = window.scrollY; frame(); }); });
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', function () { measure(); schedule(); });
   window.addEventListener('load', function () { measure(); frame(); });

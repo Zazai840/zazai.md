@@ -336,3 +336,13 @@ shown:
 - Press and nudge: also, every 4 s one link tilts and settles
 picked: Press and nudge
 where: site redesign plan card, round 2
+
+## A41 · story bar on scroll · 2026-12-09
+asked: What should the Story page's nav bar do on scroll?
+shown:
+- Shrink: the bar springs from 76 to 56 px
+- Clear: the bar's fill fades and a soft edge sits under the links
+- Hide: the bar slides away scrolling down and comes back scrolling up
+- Keep today's bar
+picked: Hide (after 64 px of scroll, 320 ms on the spring; a cut under reduced motion)
+where: story bar plan card
