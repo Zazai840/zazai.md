@@ -1,55 +1,53 @@
-/* Home: Quiet layout. Motion values come from the approved home-preview settings. */
-.homepage{min-height:100svh;overflow:hidden auto}
-.home{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px 96px}
-.home h1{margin:0;font-size:clamp(64px,19vw,150px);line-height:.95;font-weight:700;letter-spacing:-.04em}
-.line{margin:14px 0 0;font-size:clamp(18px,4.6vw,24px);color:var(--mute)}
-.icons{list-style:none;margin:44px 0 0;padding:0;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.ic{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:76px;padding:6px 4px;color:var(--fg);text-decoration:none;font-weight:600;font-size:15px;-webkit-tap-highlight-color:transparent}
-.disc{position:relative;width:60px;height:60px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;transition:transform 100ms var(--ease)}
-.disc svg{width:30px;height:30px;fill:currentColor;stroke:none;grid-area:1/1}
-.disc .cut{fill:none;stroke:var(--fg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.disc .cutw{fill:none;stroke:var(--bg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.envelope .cut{stroke:var(--fg)}
-.tick{opacity:0;transform:scale(.6);transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
-.envelope{transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
-.copied .tick{opacity:1;transform:none}
-.copied .envelope{opacity:0;transform:scale(.6)}
-@media (hover:hover){.ic:hover .disc{transform:translateY(-3px)}}
-.ic:active .disc{transform:scale(.94)}
-.story{margin-top:36px;display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--mute);font-weight:600;text-decoration:underline;text-underline-offset:4px}
-@media (hover:hover){.story:hover{color:var(--fg)}}
-.story+.story{margin-top:4px}
+/* Home: Thumb under 768 px, Index from 768 px. Shared values live in tokens.css. */
+.home{overflow-x:clip;position:relative;z-index:1;flex:1 0 auto;display:flex;flex-direction:column}
+.index{display:none}
+.thumb{flex:1;display:flex;flex-direction:column;padding:24px var(--gutter) 16px}
+.art{position:relative;height:300px;flex:none}
+.art svg{position:absolute}
+.thumb .lede{margin-top:12px}
+.act{margin-top:auto;padding-top:24px}
+.act .btn{width:100%;min-height:56px;font-size:17px}
+.icons{display:flex;justify-content:space-between;margin-top:16px}
+.icons a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;text-decoration:none;font-size:12px;font-weight:600;border-radius:var(--rounded)}
+.icons svg{width:24px;height:24px;fill:currentColor}
 
-/* Rise in: blur, fade and lift, 60 ms apart. */
-.r{opacity:0;filter:blur(6px);transform:translateY(8px);animation:rise 450ms var(--ease) calc(var(--i)*60ms + 80ms) forwards}
-@keyframes rise{to{opacity:1;filter:none;transform:none}}
-
-.theme{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:5;background:var(--bg)}
-
-.toast{position:fixed;left:50%;bottom:max(80px,calc(env(safe-area-inset-bottom) + 64px));z-index:6;white-space:nowrap;display:flex;align-items:center;gap:14px;padding:6px 6px 6px 18px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:600;font-size:15px;opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity 220ms var(--ease),transform 220ms var(--ease),visibility 0s 220ms;max-width:calc(100vw - 32px)}
-.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
-.toast a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--bg);color:var(--fg);text-decoration:none;white-space:nowrap}
-.toast:not(.on) a{pointer-events:none}
-
-/* Orbit: slow loops behind the content. */
-.orbit{position:fixed;left:50%;top:50%;width:max(150vmin,100vmax);height:max(150vmin,100vmax);transform:translate(-50%,-50%);z-index:0;pointer-events:none;color:var(--dot)}
-.ring{fill:none;stroke:var(--dot);stroke-width:1.5;stroke-dasharray:3 10;stroke-linecap:round;opacity:.7}
-.sat rect,.sat path{fill:var(--mute)}
-.moon circle{fill:var(--acc)}
-.spin{transform-origin:500px 500px;animation:spin 28s linear infinite}
-.moon{animation-duration:16s;animation-direction:reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-#ostars circle{fill:var(--mute);animation:tw 4s ease-in-out infinite}
+/* Art: stars fixed behind everything; the astronaut and planet sit in the page flow so they never lie under text. Palette colours only. */
+.bgl{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.art-wide{display:none}
+.stars{position:absolute;inset:0;width:100%;height:100%}
+.star{fill:var(--muted);animation:tw 4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.25}50%{opacity:.9}}
-.warp{transform-origin:500px 500px}
-.warp line{stroke:var(--mute);stroke-width:2;stroke-linecap:round}
+.astro{left:50%;top:24px;width:200px;height:234px;margin-left:-100px}
+.planet{right:-50px;bottom:0;width:120px;height:120px}
+.fl{animation:fl 6s ease-in-out infinite alternate}
+@keyframes fl{from{transform:translate(0,-6px) rotate(-3deg)}to{transform:translate(-8px,8px) rotate(3deg)}}
+.arm{transform-origin:80px 64px;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-18deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-14deg)}}
+.heart{fill:var(--muted);animation:heart 3.9s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes heart{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:.9}100%{opacity:0;transform:translateY(-34px) scale(1)}}
+.rot{transform-origin:0 0;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-/* Reduced motion: entrances become 200 ms fades; side art holds still. */
+@media (min-width:768px){
+  .tbtn-phone{display:none}
+  .thumb{display:none}
+  .index{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;width:100%;max-width:960px;margin:0 auto;padding:64px var(--gutter);align-items:start}
+  .intro{display:flex;flex-direction:column}
+  .intro .lede{margin-top:16px}
+  .intro .btn{margin-top:24px;align-self:flex-start}
+  .rows{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:var(--gap)}
+  .rows a{min-height:var(--row);display:flex;align-items:center;gap:16px;text-decoration:none;border-radius:var(--rounded)}
+  .rows b{display:block;font-size:18px}
+  .rows small{display:block;color:var(--muted);font-size:14px}
+  .rows .go{margin-left:auto;color:var(--muted);font-size:20px}
+  .thumb .art{display:none}
+  .left .art-wide{display:block;margin-top:48px;height:260px}
+  .art-wide .planet{left:0;right:auto;bottom:0;width:200px;height:200px}
+  .art-wide .astro{left:120px;top:0;width:160px;height:187px;margin-left:0}
+}
+
+/* Reduced motion: the astronaut and planet hold still; stars keep fading. */
 @media (prefers-reduced-motion:reduce){
-  .r{filter:none;transform:none;animation-duration:200ms;animation-delay:0s}
-  .disc,.tick,.envelope,.toast{transition-duration:0s}
-  .toast{transition:opacity 200ms}
-  .spin,#ostars circle{animation:none}
-  #ostars circle{opacity:.6}
-  .ic:hover .disc,.ic:active .disc{transform:none}
+  .fl,.arm,.heart,.rot{animation:none}
+  .heart{opacity:0}
 }
