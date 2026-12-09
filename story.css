@@ -14,6 +14,9 @@ button{font-family:inherit}
 .bar b{margin-right:0}
 .count{font-size:14px;margin:0 auto 0 16px}
 .tabs{position:fixed;left:0;right:0;bottom:0;margin-top:0;color:var(--on-neutral)}
+.bar,.tabs{transition:translate 320ms var(--spring)}
+.bar.away{translate:0 -100%}
+.tabs.away{translate:0 100%}
 .tbtn.space{background:var(--surface);color:var(--on-neutral)}
 @media (min-width:768px){.tbtn-phone{display:none}}
 
@@ -152,6 +155,7 @@ svg.flow text,svg.dots text,.v-sketch text,.gauge text,.t-track svg text,#days t
   html{scroll-behavior:auto}
   .w,.msg div,.stamp,.t-num .plus,.big.first,.dock button,.rail button:before{transition:none}
   .dock button:active{scale:none}
+  .bar,.tabs{transition:none}
   .cue i{animation:none}
   .sun{transform:none;top:12%}
 }
