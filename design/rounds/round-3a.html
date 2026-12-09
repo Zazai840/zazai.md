@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Round 3a: light or dark, and type</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&family=Space+Grotesk:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Syne:wght@400;700&family=Space+Mono:wght@400;700&family=Unbounded:wght@400;700&display=block">
+<style>
+/* Design interview question page. Everything not asked is plain grey and identical across options. */
+body{margin:0;padding:24px;background:#d9d9d9;font-family:system-ui,sans-serif;color:#333}
+h2{font-size:16px;margin:32px 0 12px}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.opt{width:300px}
+.opt>b{display:block;font-size:13px;margin-bottom:6px}
+.phone{width:300px;height:420px;border-radius:24px;padding:28px 22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:12px;font-family:system-ui,sans-serif}
+.light{background:#f4f4f4;color:#1e1e1e}.dark{background:#141414;color:#ececec}
+.phone .h{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.phone .p{font-size:16px;opacity:.7}
+.phone .btn{margin-top:14px;align-self:flex-start;padding:12px 20px;border-radius:8px;font-weight:600;font-size:15px}
+.light .btn{background:#1e1e1e;color:#f4f4f4}.dark .btn{background:#ececec;color:#141414}
+.split{display:flex;width:300px;height:420px;border-radius:24px;overflow:hidden}
+.split .phone{border-radius:0;width:150px;padding:20px 12px}.split .h{font-size:26px}.split .p{font-size:12px}.split .btn{font-size:12px;padding:8px 12px}
+.type{width:300px;height:260px;background:#f4f4f4;color:#1e1e1e;border-radius:16px;padding:24px 22px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px}
+.type .h{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.01em}
+.type .p{font-size:17px;line-height:1.4}
+.type .n{font-size:40px;font-weight:400;margin-top:auto}
+.type .n small{font-size:14px;opacity:.6;margin-left:6px}
+</style>
+</head>
+<body>
+<h2>Light, dark, or both</h2>
+<div class="row" id="mode">
+  <div class="opt" id="mode-light"><b>Light</b><div class="phone light"><div class="h">Zazai</div><div class="p">I like building cool and beautiful applications</div><div class="btn">Get in touch</div></div></div>
+  <div class="opt" id="mode-dark"><b>Dark</b><div class="phone dark"><div class="h">Zazai</div><div class="p">I like building cool and beautiful applications</div><div class="btn">Get in touch</div></div></div>
+  <div class="opt" id="mode-both"><b>Both, with a switch</b><div class="split"><div class="phone light"><div class="h">Zazai</div><div class="p">I like building cool and beautiful applications</div><div class="btn">Get in touch</div></div><div class="phone dark"><div class="h">Zazai</div><div class="p">I like building cool and beautiful applications</div><div class="btn">Get in touch</div></div></div></div>
+</div>
+
+<h2>Type families (same words, size and grey in each)</h2>
+<div class="row" id="types">
+  <div class="opt" id="t-bricolage"><b>Bricolage Grotesque (today's)</b><div class="type" style="font-family:'Bricolage Grotesque',sans-serif"><div class="h">Zazai</div><div class="p">I like building cool and beautiful applications</div><div class="n">01 <small>OpenStream</small></div></div></div>
+  <div class="opt" id="t-space"><b>Space Grotesk</b><div class="type" style="font-family:'Space Grotesk',sans-serif"><div class="h">Zazai</div><div class="p">I like building cool and beautiful applications</div><div class="n">01 <small>OpenStream</small></div></div></div>
+  <div class="opt" id="t-fraunces"><b>Fraunces</b><div class="type" style="font-family:'Fraunces',serif"><div class="h">Zazai</div><div class="p">I like building cool and beautiful applications</div><div class="n">01 <small>OpenStream</small></div></div></div>
+  <div class="opt" id="t-syne"><b>Syne</b><div class="type" style="font-family:'Syne',sans-serif"><div class="h">Zazai</div><div class="p">I like building cool and beautiful applications</div><div class="n">01 <small>OpenStream</small></div></div></div>
+  <div class="opt" id="t-mono"><b>Space Mono</b><div class="type" style="font-family:'Space Mono',monospace"><div class="h">Zazai</div><div class="p">I like building cool and beautiful applications</div><div class="n">01 <small>OpenStream</small></div></div></div>
+  <div class="opt" id="t-unbounded"><b>Unbounded</b><div class="type" style="font-family:'Unbounded',sans-serif"><div class="h">Zazai</div><div class="p">I like building cool and beautiful applications</div><div class="n">01 <small>OpenStream</small></div></div></div>
+</div>
+</body>
+</html>

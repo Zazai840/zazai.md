@@ -1,0 +1,24 @@
+/* Snapshot of the preview tokens as they were when round 6 was shown (indigo accent from A15). */
+:root{
+  --font:"Unbounded",sans-serif;
+  --h1-size:56px;--h1-weight:700;--body-size:17px;
+  --rounded:12px;--row:88px;--gap:24px;--gutter:24px;
+  --neutral:#F3F4FF;--surface:#E4E7FB;--on-neutral:#14183D;--muted:#4A5180;
+  --primary:#3D4FD6;--on-primary:#FFFFFF;
+  --success:#146C3F;--warning:#835400;--danger:#B42318;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --neutral:#0B0F2E;--surface:#161B47;--on-neutral:#E8ECFF;--muted:#A7B0E0;
+  --primary:#93A8FF;--on-primary:#0B0F2E;
+  --success:#5FD39A;--warning:#F5C451;--danger:#FF8A80;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --neutral:#0B0F2E;--surface:#161B47;--on-neutral:#E8ECFF;--muted:#A7B0E0;
+    --primary:#93A8FF;--on-primary:#0B0F2E;
+    --success:#5FD39A;--warning:#F5C451;--danger:#FF8A80;
+    color-scheme:dark;
+  }
+}

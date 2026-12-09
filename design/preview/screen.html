@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zazai design system screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--neutral);color:var(--on-neutral)}
+body{font-family:var(--font);font-size:var(--body-size);line-height:1.5;min-height:100vh;padding-bottom:96px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--on-neutral);outline-offset:3px}
+.open{border:2px dashed var(--muted);color:var(--muted);border-radius:var(--rounded);display:grid;place-items:center;font-size:12px;text-align:center;padding:8px}
+.bg-open{height:120px;margin:0 var(--gutter)}
+/* Navigation: bottom tabs on phone, top bar on wide (A22). */
+.topbar{display:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--neutral);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.tabs a,.topbar a{text-decoration:none;color:var(--muted);font-size:12px;min-height:44px;min-width:44px;display:grid;place-items:center;padding:0 8px}
+.tabs a[aria-current],.topbar a[aria-current]{color:var(--on-neutral);font-weight:600}
+@media (min-width:768px){
+  body{padding-bottom:0}
+  .tabs{display:none}
+  .topbar{display:flex;align-items:center;gap:8px;padding:16px var(--gutter);max-width:960px;margin:0 auto}
+  .topbar b{margin-right:auto;font-size:18px}
+  .topbar a{font-size:14px}
+  main{max-width:960px;margin:0 auto}
+}
+section{padding:var(--gap) var(--gutter)}
+h1{font-size:var(--h1-size);font-weight:var(--h1-weight);line-height:1;margin:var(--gap) 0 16px;letter-spacing:-.01em}
+h2{font-size:28px;font-weight:700;margin:0 0 var(--gap)}
+.lede{color:var(--muted);margin:0 0 var(--gap);max-width:34ch}
+.btn{display:inline-flex;align-items:center;text-decoration:none;font:inherit;font-weight:600;font-size:15px;border:0;cursor:pointer;background:var(--primary);color:var(--on-primary);padding:14px 22px;border-radius:var(--rounded);min-height:48px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--gap)}
+.list li{min-height:var(--row);display:flex;align-items:center;gap:16px}
+.list .n{color:var(--muted);font-size:14px;min-width:2.2em;font-variant-numeric:tabular-nums}
+.list b{display:block;font-size:18px}
+.list small{color:var(--muted);font-size:14px}
+.chips{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.ok{color:var(--success)}.warn{color:var(--warning)}.bad{color:var(--danger)}
+.msg{display:inline-block;margin-top:var(--gap);background:var(--on-neutral);color:var(--neutral);padding:12px 18px;border-radius:var(--rounded);font-size:14px;font-weight:600}
+/* Spring motion (A29): the main button hops every 4s. No entrance animation on load (A32). */
+#touch{animation:hop 4s var(--spring) 1.5s infinite}
+@keyframes hop{0%,82%,100%{transform:none}88%{transform:translateY(-8px) rotate(-2deg)}94%{transform:translateY(0) rotate(1deg)}}
+@media (prefers-reduced-motion:reduce){#touch{animation:none}}
+.theme{font:inherit;font-size:12px;background:var(--surface);color:var(--on-neutral);border:0;border-radius:var(--rounded);padding:10px 14px;min-height:44px;cursor:pointer;margin:0 var(--gutter)}
+</style>
+<script>
+var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;
+</script>
+</head>
+<body>
+<nav class="topbar" aria-label="Main"><b>Zazai</b><a href="#" aria-current="page">Home</a><a href="#work">Work</a><a href="#story">Story</a><a href="mailto:contact@zazai.dev">Contact</a></nav>
+<main>
+  <div class="open bg-open">Background: open<br>(planned separately)</div>
+  <section>
+    <h1>Zazai</h1>
+    <p class="lede">I like building cool and beautiful applications</p>
+    <a class="btn" id="touch" href="mailto:contact@zazai.dev">Get in touch</a>
+  </section>
+  <section id="work">
+    <h2>Projects</h2>
+    <ul class="list">
+      <li><span class="n">01</span><span><b>OpenStream</b><small>Mac app</small></span></li>
+      <li><span class="n">02</span><span><b>NoSzn</b><small>Clothing label</small></span></li>
+      <li><span class="n">03</span><span><b>Next project</b><small>Soon</small></span></li>
+    </ul>
+  </section>
+  <section id="states">
+    <h2>States</h2>
+    <div class="chips"><span class="ok">● Copied</span><span class="warn">● Slow</span><span class="bad">● Failed</span></div>
+    <div class="msg">Message</div>
+  </section>
+  <button class="theme" id="theme" type="button">Switch light / dark</button>
+</main>
+<nav class="tabs" aria-label="Main"><a href="#" aria-current="page">Home</a><a href="#work">Work</a><a href="#story">Story</a><a href="mailto:contact@zazai.dev">Contact</a></nav>
+<script>
+document.getElementById('theme').onclick=function(){var d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark'};
+document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('nav a').forEach(function(b){b.toggleAttribute('aria-current',b.getAttribute('href')===a.getAttribute('href'))})})});
+</script>
+</body>
+</html>
