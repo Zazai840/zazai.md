@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Round 6: motion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="round-6-tokens.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--neutral);color:var(--on-neutral)}
+body{font-family:var(--font);font-size:var(--body-size);line-height:1.5;min-height:100vh;padding-bottom:96px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--on-neutral);outline-offset:3px}
+.open{border:2px dashed var(--muted);color:var(--muted);border-radius:var(--rounded);display:grid;place-items:center;font-size:12px;text-align:center;padding:8px}
+.bg-open{height:120px;margin:0 var(--gutter)}
+/* Navigation: bottom tabs on phone, top bar on wide (A22). */
+.topbar{display:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--neutral);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.tabs a,.topbar a{text-decoration:none;color:var(--muted);font-size:12px;min-height:44px;min-width:44px;display:grid;place-items:center;padding:0 8px}
+.tabs a[aria-current],.topbar a[aria-current]{color:var(--on-neutral);font-weight:600}
+@media (min-width:768px){
+  body{padding-bottom:0}
+  .tabs{display:none}
+  .topbar{display:flex;align-items:center;gap:8px;padding:16px var(--gutter);max-width:960px;margin:0 auto}
+  .topbar b{margin-right:auto;font-size:18px}
+  .topbar a{font-size:14px}
+  main{max-width:960px;margin:0 auto}
+}
+section{padding:var(--gap) var(--gutter)}
+h1{font-size:var(--h1-size);font-weight:var(--h1-weight);line-height:1;margin:var(--gap) 0 16px;letter-spacing:-.01em}
+h2{font-size:28px;font-weight:700;margin:0 0 var(--gap)}
+.lede{color:var(--muted);margin:0 0 var(--gap);max-width:34ch}
+.btn{font:inherit;font-weight:600;font-size:15px;border:0;cursor:pointer;background:var(--primary);color:var(--on-primary);padding:14px 22px;border-radius:var(--rounded);min-height:48px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--gap)}
+.list li{min-height:var(--row);display:flex;align-items:center;gap:16px}
+.list .n{color:var(--muted);font-size:14px;min-width:2.2em;font-variant-numeric:tabular-nums}
+.list b{display:block;font-size:18px}
+.list small{color:var(--muted);font-size:14px}
+.field{font:inherit;width:100%;max-width:420px;background:var(--surface);color:var(--on-neutral);border:0;border-radius:var(--rounded);padding:14px 16px;min-height:48px;margin-bottom:16px;display:block}
+.field::placeholder{color:var(--muted)}
+.chips{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.ok{color:var(--success)}.warn{color:var(--warning)}.bad{color:var(--danger)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--on-neutral);color:var(--neutral);padding:12px 18px;border-radius:var(--rounded);font-size:14px;font-weight:600;display:none}
+.toast.on{display:block}
+.theme{font:inherit;font-size:12px;background:var(--surface);color:var(--on-neutral);border:0;border-radius:var(--rounded);padding:10px 14px;min-height:44px;cursor:pointer;margin:0 var(--gutter)}
+</style>
+<script>
+var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;
+</script>
+<style>
+/* Design interview question page: three ways the same screen moves on its own (A11). Only motion differs. */
+:root{--out:cubic-bezier(.23,1,.32,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+.m{opacity:0}
+/* 1 Drift: rise in, then everything floats slowly. */
+.drift .m{animation:rise 600ms var(--out) calc(var(--i)*80ms) forwards,float 6s ease-in-out calc(var(--i)*400ms + 700ms) infinite}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
+/* 2 Spring: pop in with overshoot; the button hops every few seconds. */
+.spring .m{animation:pop 500ms var(--spring) calc(var(--i)*90ms) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(10px)}to{opacity:1;transform:none}}
+.spring #touch{animation:pop 500ms var(--spring) 180ms forwards,hop 4s var(--spring) 1.5s infinite}
+@keyframes hop{0%,82%,100%{transform:none}88%{transform:translateY(-8px) rotate(-2deg)}94%{transform:translateY(0) rotate(1deg)}}
+/* 3 Glide: heading letters wave in and again every few seconds; rows slide in from the side as they come into view. */
+.glide .m{animation:slide 700ms var(--out) calc(var(--i)*70ms) forwards}
+@keyframes slide{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+.glide h1 span{display:inline-block;animation:wave 5s var(--out) calc(var(--j)*60ms) infinite}
+@keyframes wave{0%,70%,100%{transform:none}78%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.m{animation:none!important;opacity:1}#touch,.glide h1 span{animation:none!important}}
+</style>
+<script>
+document.documentElement.className=new URLSearchParams(location.search).get('motion')||'drift';
+</script>
+</head>
+<body>
+<nav class="topbar" aria-label="Main"><b>Zazai</b><a href="#" aria-current="page">Home</a><a href="#work">Work</a><a href="#story">Story</a><a href="#contact">Contact</a></nav>
+<main>
+  
+  <section>
+    <h1 class="m" style="--i:0"><span style="--j:0">Z</span><span style="--j:1">a</span><span style="--j:2">z</span><span style="--j:3">a</span><span style="--j:4">i</span></h1>
+    <p class="lede m" style="--i:1">I like building cool and beautiful applications</p>
+    <button class="btn m" style="--i:2" id="touch" type="button">Get in touch</button>
+  </section>
+  <section id="work">
+    <h2 class="m" style="--i:3">Projects</h2>
+    <ul class="list">
+      <li class="m" style="--i:3"><span class="n">01</span><span><b>OpenStream</b><small>Mac app</small></span></li>
+      <li class="m" style="--i:4"><span class="n">02</span><span><b>NoSzn</b><small>Clothing label</small></span></li>
+      <li class="m" style="--i:5"><span class="n">03</span><span><b>Next project</b><small>Soon</small></span></li>
+    </ul>
+  </section>
+  <section id="contact">
+    <h2>Say hi</h2>
+    <label for="mail" class="lede" style="display:block;margin-bottom:8px">Your email</label>
+    <input class="field" id="mail" type="email" placeholder="your@email.com">
+    <div class="chips"><span class="ok">● Copied</span><span class="warn">● Slow</span><span class="bad">● Failed</span></div>
+  </section>
+  <button class="theme" id="theme" type="button">Switch light / dark</button>
+</main>
+<nav class="tabs" aria-label="Main"><a href="#" aria-current="page">Home</a><a href="#work">Work</a><a href="#story">Story</a><a href="#contact">Contact</a></nav>
+<div class="toast" id="toast" role="status">Email copied</div>
+<script>
+document.getElementById('touch').onclick=function(){var t=document.getElementById('toast');t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)};
+document.getElementById('theme').onclick=function(){var d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark'};
+document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('nav a').forEach(function(b){b.toggleAttribute('aria-current',b.getAttribute('href')===a.getAttribute('href'))})})});
+</script>
+</body>
+</html>

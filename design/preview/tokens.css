@@ -1,0 +1,25 @@
+/* Staged settings from design/answers.md: nebula blue (A15) with the teal accent (A31), Unbounded (A14), medium size (A17), soft corners (A18), airy density (A19), spring motion (A29). */
+:root{
+  --font:"Unbounded",sans-serif;
+  --h1-size:56px;--h1-weight:700;--body-size:17px;
+  --rounded:12px;--row:88px;--gap:24px;--gutter:24px;
+  --neutral:#F3F4FF;--surface:#E4E7FB;--on-neutral:#14183D;--muted:#4A5180;
+  --primary:#006E87;--on-primary:#FFFFFF;
+  --success:#146C3F;--warning:#835400;--danger:#B42318;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --neutral:#0B0F2E;--surface:#161B47;--on-neutral:#E8ECFF;--muted:#A7B0E0;
+  --primary:#6FD3E8;--on-primary:#0B0F2E;
+  --success:#5FD39A;--warning:#F5C451;--danger:#FF8A80;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --neutral:#0B0F2E;--surface:#161B47;--on-neutral:#E8ECFF;--muted:#A7B0E0;
+    --primary:#6FD3E8;--on-primary:#0B0F2E;
+    --success:#5FD39A;--warning:#F5C451;--danger:#FF8A80;
+    color-scheme:dark;
+  }
+}

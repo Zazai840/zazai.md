@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zazai design preview</title>
+<style>
+body{margin:0;padding:24px;background:#d9d9d9;font-family:system-ui,sans-serif;color:#222}
+.row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0}figcaption{font-size:13px;font-weight:600;margin-bottom:6px}
+iframe{border:0;border-radius:16px;background:#fff;display:block}
+.wide{width:1280px;height:800px;transform:scale(.6);transform-origin:0 0}
+.wwrap{width:768px;height:480px;overflow:hidden;border-radius:16px}
+</style></head>
+<body>
+<div class="row">
+<figure id="f-phone-light"><figcaption>Phone, light</figcaption><iframe src="screen.html?theme=light" width="390" height="844" title="Phone light"></iframe></figure>
+<figure id="f-phone-dark"><figcaption>Phone, dark</figcaption><iframe src="screen.html?theme=dark" width="390" height="844" title="Phone dark"></iframe></figure>
+</div>
+<div class="row" style="margin-top:24px">
+<figure id="f-wide-light"><figcaption>Wide, light</figcaption><div class="wwrap"><iframe class="wide" src="screen.html?theme=light" title="Wide light"></iframe></div></figure>
+<figure id="f-wide-dark"><figcaption>Wide, dark</figcaption><div class="wwrap"><iframe class="wide" src="screen.html?theme=dark" title="Wide dark"></iframe></div></figure>
+</div>
+</body></html>
