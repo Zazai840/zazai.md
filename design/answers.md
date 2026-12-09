@@ -346,3 +346,23 @@ shown:
 - Keep today's bar
 picked: Hide (after 64 px of scroll, 320 ms on the spring; a cut under reduced motion)
 where: story bar plan card
+
+## A42 · astronaut round 1 · 2026-12-09
+asked: How should the home astronaut feel more alive?
+picked: Breathe, running all the time (float 7 s, torso swell 3.2 s, blink 5.3 s, head tilt 7 s, legs 3.4 s, left arm 4.1 s, wave 7 s, tether 5 s, visor glint 7 s)
+where: astronaut interview, round 1
+
+## A43 · astronaut round 2 · 2026-12-09
+asked: What does a tap on the astronaut do?
+picked: its own reaction: one 360 deg spin (900 ms) and three hearts
+where: astronaut interview, round 2
+
+## A44 · astronaut round 2 · 2026-12-09
+asked: Little stories (short scenes, such as Pats the planet)
+picked: leave out; the planet pat is also left out
+where: astronaut interview, round 2
+
+## A45 · astronaut plan · 2026-12-09
+asked: Anything else about the astronaut?
+picked: stays aria-hidden decoration with no keyboard stop; reduced motion holds it still
+where: astronaut plan card

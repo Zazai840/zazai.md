@@ -100,8 +100,11 @@ components:
 - The main button hops 8px with a slight tilt every {motion.hop-every}. [A29]
 - Pressed items dip to {motion.press-scale} and spring back. [A40]
 - Every {motion.nudge-every} one link tilts and settles. [A40]
+- The astronaut breathes all the time: it floats over 7s, the torso swells every 3.2s, it blinks every 5.3s, the head tilts, the legs swing in turn, the left arm sways, the tether swings, the right arm waves every 7s and the visor glints every 7s. [A42]
+- Tapping the astronaut spins it once about its body centre in 900ms on {motion.spring} and sends up three hearts over 1.4s; a tap during a spin is ignored. The pointer cursor shows only for fine pointers. [A43, A44]
+- The astronaut stays hidden from assistive tech with no keyboard stop, and no other scene plays. [A45]
 - Story page bars: the top bar (wide) and the bottom tabs (phone) slide away on {motion.spring} over 320ms after 64px of scrolling down, and return on scrolling up or near the top; under reduced motion they cut. [A41]
-- Reduced motion: all movement stops and stars keep fading. [A37]
+- Reduced motion: all movement stops, a tap on the astronaut does nothing, and stars keep fading. [A37, A43]
 - No identical fade-in on every element: the spring pop-in on load is dropped and only the button hop stays. [A32]
 
 ## Focus
