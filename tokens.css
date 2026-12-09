@@ -1,0 +1,73 @@
+/* Shared design base. Values come from DESIGN.md; keep the two in step. */
+@font-face{font-family:"Unbounded";src:url("/fonts/unbounded.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --font:"Unbounded",sans-serif;
+  --body-size:17px;--h1-size:56px;--h1-weight:700;
+  --rounded:12px;--row:88px;--gap:24px;--gutter:24px;
+  --neutral:#F3F4FF;--surface:#E4E7FB;--on-neutral:#14183D;--muted:#4A5180;
+  --primary:#006E87;--on-primary:#FFFFFF;
+  --success:#146C3F;--warning:#835400;--danger:#B42318;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --neutral:#0B0F2E;--surface:#161B47;--on-neutral:#E8ECFF;--muted:#A7B0E0;
+  --primary:#6FD3E8;--on-primary:#0B0F2E;
+  --success:#5FD39A;--warning:#F5C451;--danger:#FF8A80;
+  color-scheme:dark;
+}
+/* No saved choice: follow the device. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --neutral:#0B0F2E;--surface:#161B47;--on-neutral:#E8ECFF;--muted:#A7B0E0;
+    --primary:#6FD3E8;--on-primary:#0B0F2E;
+    --success:#5FD39A;--warning:#F5C451;--danger:#FF8A80;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--neutral);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--neutral);color:var(--on-neutral);font-family:var(--font);font-size:var(--body-size);line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+h1,h2,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:var(--h1-size);font-weight:var(--h1-weight);line-height:1;letter-spacing:-.01em}
+h2{font-size:28px;font-weight:700;line-height:1.15}
+.lede{color:var(--muted);max-width:30ch}
+:focus-visible{outline:2px solid var(--on-neutral);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:inherit;font-weight:600;font-size:15px;background:var(--primary);color:var(--on-primary);padding:14px 22px;border-radius:var(--rounded);min-height:48px;border:0}
+.tl{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;font-size:15px}
+
+/* Navigation: bottom tabs on phones, a top bar from 768 px. The current page is bold, the rest muted. */
+.tabs{position:sticky;bottom:0;margin-top:auto;z-index:3;display:flex;justify-content:space-around;background:var(--neutral);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.tabs a,.bar nav a{text-decoration:none;color:var(--muted);font-size:12px;min-height:44px;min-width:64px;display:grid;place-items:center;padding:0 8px;border-radius:var(--rounded)}
+.tabs a[aria-current],.bar nav a[aria-current]{color:var(--on-neutral);font-weight:700}
+.bar{display:none}
+.tbtn{position:fixed;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:4;width:44px;height:44px;border-radius:var(--rounded);background:var(--surface);color:var(--on-neutral);display:grid;place-items:center;border:0;padding:0;cursor:pointer}
+.tbtn svg{width:20px;height:20px;fill:currentColor}
+@media (min-width:768px){
+  .tabs{display:none}
+  .bar{display:flex;align-items:center;gap:8px;width:100%;max-width:960px;margin:0 auto;padding:16px var(--gutter);position:relative;z-index:3}
+  .bar b{margin-right:auto;font-size:18px}
+  .bar nav{display:flex;gap:4px}
+  .bar nav a{font-size:14px}
+  .tbtn{position:static;margin-left:16px}
+}
+
+/* Motion: presses dip and spring back; a new page glides in; one link tilts every 4 s (nudge). */
+.btn,.tabs a,.bar nav a,.tbtn,.tl,.rows a,.icons a{transition:transform 320ms var(--spring)}
+.btn:active,.tabs a:active,.bar nav a:active,.tbtn:active,.tl:active,.rows a:active,.icons a:active{transform:scale(.97);transition-duration:120ms}
+.hop{animation:hop 4s var(--spring) 1.2s infinite}
+.hop:active{animation-play-state:paused}
+@keyframes hop{0%,82%,100%{transform:none}88%{transform:translateY(-8px) rotate(-2deg)}94%{transform:translateY(0) rotate(1deg)}}
+.glide{animation:glide 420ms var(--spring) both}
+@keyframes glide{from{transform:translateX(28px);opacity:0}}
+.nudge{animation:nudge 700ms var(--spring)}
+@keyframes nudge{30%{transform:rotate(-4deg) translateY(-3px)}60%{transform:rotate(2deg)}}
+
+/* Reduced motion: all movement stops; stars keep fading. */
+@media (prefers-reduced-motion:reduce){
+  .hop,.glide,.nudge{animation:none}
+  .btn,.tabs a,.bar nav a,.tbtn,.tl,.rows a,.icons a{transition:none}
+  .btn:active,.tabs a:active,.bar nav a:active,.tbtn:active,.tl:active,.rows a:active,.icons a:active{transform:none}
+}

@@ -37,6 +37,9 @@ spacing:
 motion:
   spring: cubic-bezier(.34,1.56,.64,1)
   hop-every: 4s
+  press-scale: 0.97
+  glide: 28px
+  nudge-every: 4s
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -90,13 +93,26 @@ components:
 - field: filled with {colors.surface}, no border. [A21]
 - list-row: {spacing.row} tall. [A19]
 - tab-bar: bottom tabs on phones; it becomes the nav-bar, a top bar with links, from {spacing.nav-switch} wide. [A22, A24]
-- The current tab or link is bold text, with no accent. [A24]
+- The current tab or link is bold text, with no accent; tabs and links that are not current are muted. [A24, A35]
 - message: a dark box on light, a light box on dark. [A24]
 
 ## Motion
 - Spring: movement uses {motion.spring}, which overshoots a little. [A29]
 - The main button hops 8px with a slight tilt every {motion.hop-every}. [A29]
+- Pressed items dip to {motion.press-scale} and spring back. [A40]
+- A new page glides in {motion.glide} on the spring. [A40]
+- Every {motion.nudge-every} one link tilts and settles. [A40]
+- Reduced motion: all movement stops and stars keep fading. [A37]
 - No identical fade-in on every element: the spring pop-in on load is dropped and only the button hop stays. [A32]
+
+## Focus
+- A thin ring: 2px, text colour {colors.on-neutral}, 3px gap. [A36]
+
+## Pages
+- Home is Thumb under {spacing.nav-switch} wide (art up top, a 56px Get in touch button, GitHub, LinkedIn and CV icons) and Index from {spacing.nav-switch} (intro and Get in touch on the left, Elsewhere link rows on the right). [A33]
+- The light and dark switch sits top-right on phones and in the top bar on wide screens; it follows the device first, and a saved choice wins. [A38, A13]
+- Project rows hold the app icon, the name and the kind. [A34]
+- OpenStream is rebuilt in the same system. [A39]
 
 ## Do's and Don'ts
 - Don't add a second route to the same place. [A26]
@@ -107,15 +123,10 @@ components:
 - Don't make it look like a template or a plain grey page. [A7]
 
 ## Open
-- Colour of tabs and links that are not current
 - Message box colours and corners
 - Corners on fields
 - Shadows outside item separation
-- List row contents
 - Background (being planned separately)
 - Whether the Contact tab stays beside Get in touch
-- Motion for anything other than the main button
-- Reduced-motion behaviour
-- Focus ring style
 - Icons and imagery
 - Voice

@@ -285,3 +285,54 @@ shown:
 note shown under the list: all three motions bring every element in on load; if "the same fade-in" is ticked, the entrance goes and only the ongoing movement stays
 picked: all nine
 where: round 6 question page
+
+## A33 · site plan round 1 · 2026-12-09
+asked: Which home version?
+shown:
+- Centre stage
+- Index
+- Thumb
+picked: Index on wide screens, Thumb on phones
+where: site redesign plan card, round 1
+
+## A34 · site plan round 1 · 2026-12-09
+asked: What does a project row hold?
+shown:
+- options A, B and C
+picked: C, the app icon, the name and the kind
+where: site redesign plan card, round 1
+
+## A35 · site plan round 1 · 2026-12-09
+asked: Colour of tabs and links that are not current
+picked: muted colour
+refines: DESIGN.md Open, "Colour of tabs and links that are not current"
+where: site redesign plan card, round 1
+
+## A36 · site plan round 1 · 2026-12-09
+asked: Focus ring
+picked: thin, 2 px, text colour, 3 px gap
+where: site redesign plan card, round 1
+
+## A37 · site plan round 1 · 2026-12-09
+asked: Reduced-motion behaviour
+picked: all movement stops and stars keep fading
+where: site redesign plan card, round 1
+
+## A38 · site plan round 1 · 2026-12-09
+asked: Where does the light and dark switch sit?
+picked: top-right corner on phones, in the top bar on wide screens
+where: site redesign plan card, round 1
+
+## A39 · site plan round 1 · 2026-12-09
+asked: Does OpenStream take the new look?
+picked: yes, rebuilt in the same system
+where: site redesign plan card, round 1
+
+## A40 · site plan round 2 · 2026-12-09
+asked: Motion for everything except the button hop (question 8)
+shown:
+- Press: tapped items dip to 97% and spring back
+- Press and glide: also, a new page glides in 28 px on the spring
+- Press and nudge: also, every 4 s one link tilts and settles
+picked: Press and nudge
+where: site redesign plan card, round 2
