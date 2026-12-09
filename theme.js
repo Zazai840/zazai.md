@@ -12,7 +12,7 @@
       b.innerHTML = d ? SUN : MOON;
       b.setAttribute('aria-label', d ? 'Switch to light' : 'Switch to dark');
     });
-    if (meta) meta.setAttribute('content', getComputedStyle(document.body).backgroundColor ? rgb2hex(getComputedStyle(document.body).backgroundColor) : '#F3F4FF');
+    if (meta) meta.setAttribute('content', rgb2hex(getComputedStyle(document.body).backgroundColor));
   }
   function rgb2hex(c) { var m = c.match(/\d+/g); return '#' + m.slice(0, 3).map(function (n) { return ('0' + (+n).toString(16)).slice(-2); }).join(''); }
   [].forEach.call(document.querySelectorAll('.tbtn'), function (b) {

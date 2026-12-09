@@ -1,8 +1,9 @@
 /* Home: Thumb under 768 px, Index from 768 px. Shared values live in tokens.css. */
-.home{position:relative;z-index:1;flex:1 0 auto;display:flex;flex-direction:column}
+.home{overflow-x:clip;position:relative;z-index:1;flex:1 0 auto;display:flex;flex-direction:column}
 .index{display:none}
 .thumb{flex:1;display:flex;flex-direction:column;padding:24px var(--gutter) 16px}
-.thumb .art{height:300px;flex:none}
+.art{position:relative;height:300px;flex:none}
+.art svg{position:absolute}
 .thumb .lede{margin-top:12px}
 .act{margin-top:auto;padding-top:24px}
 .act .btn{width:100%;min-height:56px;font-size:17px}
@@ -10,14 +11,14 @@
 .icons a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;text-decoration:none;font-size:12px;font-weight:600;border-radius:var(--rounded)}
 .icons svg{width:24px;height:24px;fill:currentColor}
 
-/* Background art: stars, planet and the waving astronaut, in palette colours only. */
+/* Art: stars fixed behind everything; the astronaut and planet sit in the page flow so they never lie under text. Palette colours only. */
 .bgl{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.bgl svg{position:absolute}
-.stars{inset:0;width:100%;height:100%}
+.art-wide{display:none}
+.stars{position:absolute;inset:0;width:100%;height:100%}
 .star{fill:var(--muted);animation:tw 4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.25}50%{opacity:.9}}
-.astro{left:50%;top:72px;width:200px;height:234px;transform:translateX(-50%)}
-.planet{right:-50px;bottom:200px;width:120px;height:120px}
+.astro{left:50%;top:24px;width:200px;height:234px;margin-left:-100px}
+.planet{right:-50px;bottom:0;width:120px;height:120px}
 .fl{animation:fl 6s ease-in-out infinite alternate}
 @keyframes fl{from{transform:translate(0,-6px) rotate(-3deg)}to{transform:translate(-8px,8px) rotate(3deg)}}
 .arm{transform-origin:80px 64px;animation:wave 2.4s ease-in-out infinite}
@@ -39,8 +40,10 @@
   .rows b{display:block;font-size:18px}
   .rows small{display:block;color:var(--muted);font-size:14px}
   .rows .go{margin-left:auto;color:var(--muted);font-size:20px}
-  .astro{left:auto;right:4%;top:auto;bottom:90px;width:160px;height:187px;transform:none}
-  .planet{right:auto;left:-60px;bottom:40px;width:240px;height:240px}
+  .thumb .art{display:none}
+  .left .art-wide{display:block;margin-top:48px;height:260px}
+  .art-wide .planet{left:0;right:auto;bottom:0;width:200px;height:200px}
+  .art-wide .astro{left:120px;top:0;width:160px;height:187px;margin-left:0}
 }
 
 /* Reduced motion: the astronaut and planet hold still; stars keep fading. */

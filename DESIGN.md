@@ -38,7 +38,6 @@ motion:
   spring: cubic-bezier(.34,1.56,.64,1)
   hop-every: 4s
   press-scale: 0.97
-  glide: 28px
   nudge-every: 4s
 components:
   button-primary:
@@ -100,7 +99,6 @@ components:
 - Spring: movement uses {motion.spring}, which overshoots a little. [A29]
 - The main button hops 8px with a slight tilt every {motion.hop-every}. [A29]
 - Pressed items dip to {motion.press-scale} and spring back. [A40]
-- A new page glides in {motion.glide} on the spring. [A40]
 - Every {motion.nudge-every} one link tilts and settles. [A40]
 - Reduced motion: all movement stops and stars keep fading. [A37]
 - No identical fade-in on every element: the spring pop-in on load is dropped and only the button hop stays. [A32]
