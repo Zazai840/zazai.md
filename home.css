@@ -66,8 +66,19 @@
   .art-wide .astro{left:120px;top:0;width:160px;height:187px;margin-left:0}
 }
 
+/* Wave hello: a second astronaut drifts in the fixed background and waves back; every cycle is stretched by --k (1.75), the speed the captain chose. */
+.bgl{--k:1.75}
+.friend{position:absolute;right:6%;top:60%;width:84px;opacity:.85}
+.drift{animation:flo calc(var(--k)*7s) ease-in-out infinite alternate}
+@keyframes flo{from{transform:translate(-8px,0) rotate(-8deg)}to{transform:translate(8px,12px) rotate(8deg)}}
+.fwave{transform-origin:80px 64px;animation:fwave calc(var(--k)*3.2s) ease-in-out infinite}
+@keyframes fwave{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(-34deg)}75%,95%{transform:rotate(-8deg)}}
+.fheart{fill:var(--muted);opacity:0;transform-box:fill-box;transform-origin:center;animation:fheart calc(var(--k)*4s) ease-out infinite}
+@keyframes fheart{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.9}100%{opacity:0;transform:translate(10px,-48px) scale(1)}}
+@media (min-width:768px){.friend{right:3%;top:30%;width:110px}}
+
 /* Reduced motion: the astronaut and planet hold still; stars keep fading. */
 @media (prefers-reduced-motion:reduce){
-  .fl,.arm,.heart,.rot,.torso,.head,.eyes,.glint,.legl,.legr,.arml,.tether{animation:none}
-  .heart{opacity:0}
+  .fl,.arm,.heart,.rot,.torso,.head,.eyes,.glint,.legl,.legr,.arml,.tether,.drift,.fwave,.fheart{animation:none}
+  .heart,.fheart{opacity:0}
 }
