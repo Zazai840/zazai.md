@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="AutoJob is a web app for early-career tech and startup job seekers in the UK. It finds the few jobs that fit you and applies for you.">
+<title>AutoJob: a few applications that fit</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Colour, type, corner and timing values are DESIGN.md's tokens. */
+:root {
+  --neutral: #FFFFFF; --text: #1B1D22; --muted: #5A5F6B; --primary: #3A4A9E; --on-primary: #FFFFFF; --line: #E3E5EA;
+  --radius: 8px; --duration: 220ms;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --neutral: #14151A; --text: #E8E9EE; --muted: #A3A7B3; --primary: #8D9CF0; --on-primary: #14151A; --line: #2E313B; }
+}
+@font-face { font-family: Inter; src: url(inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--neutral); color: var(--text); font: 15px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+.in { max-width: 960px; margin: 0 auto; padding-inline: 20px; }
+header { position: sticky; top: 0; z-index: 1; background: var(--neutral); }
+header .in { display: flex; justify-content: space-between; align-items: center; padding-block: 8px; }
+.brand { font-weight: 700; font-size: 17px; }
+h1 { font-size: min(44px, 12.4vw); line-height: 1.02; letter-spacing: -.035em; font-weight: 650; margin: 0 0 16px; }
+h1 span { display: block; text-wrap: balance; }
+h1 span + span { color: var(--muted); }
+h2 { font-size: 13px; line-height: 1.25; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
+h3 { font-size: 22px; line-height: 1.25; font-weight: 650; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+.muted { color: var(--muted); }
+section { padding-block: 40px; }
+.hero { padding-block: 48px 40px; }
+.lede { font-size: 17px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 0 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--neutral); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: filter var(--duration) ease-out; }
+.btn:active { filter: brightness(.85); transition-duration: 0s; }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+header .btn { width: auto; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.join { margin-top: 24px; scroll-margin-top: 80px; }
+.join label { display: block; font-weight: 600; margin-bottom: 4px; text-align: left; }
+.field { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.field input { flex: 1 1 200px; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: var(--radius); border: 1px solid var(--muted); background: var(--neutral); color: var(--text); font: inherit; font-size: 16px; }
+.field .btn { width: auto; flex: 1 0 auto; }
+.error { font-weight: 600; text-align: left; }
+table, tbody, thead { display: block; width: 100%; border-collapse: collapse; }
+tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+th, td { display: block; padding: 0; text-align: left; vertical-align: top; }
+thead th { font-weight: 600; font-size: 13px; }
+thead td { display: none; }
+tbody th { grid-column: 1 / -1; font-weight: 650; margin: 24px 0 4px; }
+td.them { color: var(--muted); }
+td.us { font-size: 17px; line-height: 1.35; font-weight: 600; }
+.cols { display: grid; gap: 32px; }
+.cols p { margin: 0; }
+details { padding-block: 0; }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; font-size: 17px; font-weight: 600; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--muted); }
+details[open] > summary::after { content: "\2212"; }
+details p { color: var(--muted); }
+footer summary { min-height: 44px; font-size: 15px; }
+.end { padding-block: 56px 48px; }
+.end h2 { font-size: 34px; line-height: 1.1; letter-spacing: -.02em; font-weight: 650; color: var(--text); margin-bottom: 24px; }
+footer { padding-block: 16px calc(32px + env(safe-area-inset-bottom)); color: var(--muted); }
+@media (hover: hover) { .btn:hover, summary:hover { text-decoration: underline; } }
+@media (min-width: 720px) {
+  .in { padding-inline: 40px; }
+  h1 { font-size: 76px; }
+  .hero { padding-block: 112px 72px; }
+  .lede { font-size: 20px; }
+  .hero > p, .join { max-width: 560px; }
+  .hero .btn, .end .btn { width: auto; }
+  section:not(.hero):not(.end) { display: grid; grid-template-columns: 200px 1fr; column-gap: 24px; padding-block: 56px; }
+  h2 { margin-top: 4px; }
+  .end h2 { font-size: 50px; }
+  tr { grid-template-columns: 140px 1fr 1fr; column-gap: 24px; margin-bottom: 16px; }
+  thead td { display: block; }
+  tbody th { grid-column: auto; margin: 0; }
+  .cols { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <span class="brand">AutoJob</span>
+    <a class="btn" href="#join" data-join-link>Join the list</a>
+  </div>
+</header>
+
+<main class="in">
+  <section class="hero">
+    <h1><span>20 applications that fit.</span> <span>Not 500 that don’t.</span></h1>
+    <p class="muted lede">AutoJob is a web app that finds the few jobs that fit you and applies for you. Your time goes on interviews, not forms.</p>
+    <div class="join" id="join">
+      <button type="button" class="btn primary" id="open" hidden>Join the waiting list</button>
+      <form id="form" action="https://autojob-uk.pages.dev/api/join" method="post" novalidate>
+        <label for="email">Your email</label>
+        <div class="field">
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" required>
+          <button type="submit" class="btn primary">Join</button>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <p class="muted">One email when AutoJob opens. Nothing else.</p>
+      </form>
+      <p id="done" role="status" tabindex="-1"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you get</h2>
+    <div class="cols">
+      <div><h3>Your evenings back</h3><p class="muted">No forms to fill in. AutoJob applies for you and asks only what it cannot know.</p></div>
+      <div><h3>Nothing wrong in your name</h3><p class="muted">No guessed answers. You can read every word that was sent.</p></div>
+      <div><h3>A founder who has heard of you</h3><p class="muted">AutoJob also writes to founders directly, where it can find their address.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="changes">What changes</h2>
+    <table role="table" aria-labelledby="changes">
+      <thead role="rowgroup">
+        <tr role="row"><td></td><th role="columnheader" scope="col" class="muted">Auto-apply tools, as their users report</th><th role="columnheader" scope="col">AutoJob</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row">Which jobs</th><td role="cell" class="them">Hundreds, matched on a keyword</td><td role="cell" class="us">A few, each with why it fits</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Answers</th><td role="cell" class="them">Made up when a form asks something new</td><td role="cell" class="us">Never guessed. It asks you</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">After it sends</th><td role="cell" class="them">Hard to see what was said</td><td role="cell" class="us">Every field, the letter and proof</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Beyond the form</th><td role="cell" class="them">Nothing</td><td role="cell" class="us">A short email to the founder</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Leaving</th><td role="cell" class="them">Hard to cancel</td><td role="cell" class="us">Cancel in one press</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <div>
+    <details><summary>Will it get me interviews?</summary><p>Nobody can promise that. AutoJob shows every reply you get, good or bad.</p></details>
+    <details><summary>Can I see what it sent?</summary><p>Yes. Every field, where the answer came from, the letter and the proof.</p></details>
+    <details><summary>How does it work?</summary><p>Three parts work for you. Finder keeps the few listings that fit. Applier fills in each form from your CV. Writer writes the cover letter and a short email to the founder.</p></details>
+    <details><summary>Who is it for?</summary><p>People early in their career looking for tech and startup jobs in the UK.</p></details>
+    </div>
+  </section>
+
+  <section class="end">
+    <h2>Fewer applications. Better ones.</h2>
+    <a class="btn primary" href="#join" data-join-link>Join the waiting list</a>
+  </section>
+</main>
+
+<footer class="in">
+  <p>AutoJob · UK</p>
+  <details>
+    <summary>Privacy</summary>
+    <p>We keep your email address and the day you joined, only to send you one email when AutoJob opens. The list is private, stored with Cloudflare, and never sold or shared.</p>
+  </details>
+</footer>
+
+<script>
+(function () {
+  var open = document.getElementById('open');
+  var form = document.getElementById('form');
+  var email = document.getElementById('email');
+  var error = document.getElementById('error');
+  var done = document.getElementById('done');
+
+  open.hidden = false;
+  form.hidden = true;
+
+  function reveal() {
+    if (form.dataset.sent) { done.focus(); return; }
+    open.hidden = true;
+    form.hidden = false;
+    email.focus({ preventScroll: true });
+  }
+  open.addEventListener('click', reveal);
+  document.querySelectorAll('[data-join-link]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      document.getElementById('join').scrollIntoView();
+      reveal();
+    });
+  });
+
+  function fail(message, invalid) {
+    error.textContent = message;
+    if (invalid) {
+      email.setAttribute('aria-invalid', 'true');
+      email.setAttribute('aria-describedby', 'error');
+    }
+    email.focus();
+  }
+
+  var sending = false;
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (sending) return;
+    sending = true;
+    error.textContent = '';
+    email.removeAttribute('aria-invalid');
+    email.removeAttribute('aria-describedby');
+    fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email.value }) })
+      .then(function (response) {
+        if (response.status === 400) return fail('Type an email address, such as you@example.com.', true);
+        if (!response.ok) throw new Error(response.status);
+        form.dataset.sent = 'true';
+        form.hidden = true;
+        done.textContent = 'You are on the list. We will send one email when AutoJob opens.';
+        done.focus();
+      })
+      .catch(function () { fail('Could not add you. Check your connection and try again.'); })
+      .finally(function () { sending = false; });
+  });
+})();
+</script>
+</body>
+</html>
