@@ -366,3 +366,12 @@ where: astronaut interview, round 2
 asked: Anything else about the astronaut?
 picked: stays aria-hidden decoration with no keyboard stop; reduced motion holds it still
 where: astronaut plan card
+
+## A46 · space redesign · 2026-12-13
+asked: Direction, symbol style and copy for a 3D space redesign of Home, Story and Projects
+shown:
+- directions: Horizon, Map, Sky
+- symbols: Plain, Tiles, Rings, Named
+picked: Horizon (calm, one clear journey); Tiles; Story as six dated lines
+said: Home is only "Zazai", "I like building cool stuff.", four symbol links (CV, GitHub, LinkedIn, Publication) and a Contact button beneath them; the role line and proof numbers are removed; Publication opens https://doi.org/10.3390/electronics15215147; Story and Projects copy as typed in the card's fields
+where: space preview planning card

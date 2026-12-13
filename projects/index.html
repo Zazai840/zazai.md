@@ -1,45 +1,25 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Projects · Zazai</title>
 <meta name="description" content="Things Zazai has built, starting with OpenStream: free dictation for your Mac.">
-<meta name="theme-color" content="#F3F4FF">
+<meta name="theme-color" content="#070A22">
 <meta property="og:title" content="Projects · Zazai">
 <meta property="og:description" content="Things Zazai has built, starting with OpenStream: free dictation for your Mac.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1a2b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffb703'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var s=localStorage.getItem('zazai-theme');if(s)document.documentElement.setAttribute('data-theme',s==='ink'?'dark':'light')}catch(e){}</script>
 <link rel="stylesheet" href="/tokens.css">
-<link rel="stylesheet" href="/projects.css">
+<link rel="stylesheet" href="/space.css">
 <script data-goatcounter="https://zazai840.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
-<body>
-<header class="bar"><b>Zazai</b><nav aria-label="Main"><a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/story/">Story</a></nav><button class="tbtn" type="button" aria-label="Switch to dark"></button></header>
-<button class="tbtn tbtn-phone" type="button" aria-label="Switch to dark"></button>
-<main class="projects">
-  <h1>Projects</h1>
-  <ul class="prow">
-    <li>
-      <a class="head" href="https://github.com/Zazai840/OpenUse">
-        <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path stroke-width="2" d="M9.5 10.5l2 2 3.5-4"/></svg></span>
-        <span><b>OpenUse</b><small>Android agent layer · planned</small></span>
-      </a>
-      <p class="pitch">An open-source layer for the Android phone you already have, so an agent can tap, type and read the screen for you, but only under rules you write. No root, no custom ROM. Paying, sending or deleting always asks you first. Nothing is built yet: the plan lives on GitHub.</p>
-    </li>
-    <li>
-      <a class="head" href="/openstream/">
-        <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path stroke-width="2" d="M6 12q3 -5.2 6 0t6 0"/></svg></span>
-        <span><b>OpenStream</b><small>Mac app</small></span>
-      </a>
-      <p class="pitch">Hold a key. Talk. Let go. OpenStream types what you said wherever your cursor is, in about a second. Most dictation apps send your voice to a server and bill you monthly. This one stays on your Mac and costs nothing. Free, open source, and a bit addictive.</p>
-      <a class="btn hop" data-goatcounter-click="projects-email" data-goatcounter-title="Email" href="mailto:contact@zazai.dev">Get in touch</a>
-    </li>
-  </ul>
+<body class="sp" data-page="projects">
+<canvas id="sky" aria-hidden="true"></canvas><div class="dawn" aria-hidden="true"></div><div class="scrim" aria-hidden="true"></div>
+<header class="top"><b>Zazai</b><nav aria-label="Main"><a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/story/">Story</a></nav></header>
+<main class="sp">
+<div class="col"><h1 class="pt">Projects</h1><ul class="pjs"><li><b>OpenUse</b><small>Android agent layer · planned</small><span>An open-source layer so an agent can tap, type and read your Android screen, only under rules you write.</span><a href="https://github.com/Zazai840/OpenUse" target="_blank" rel="noopener">The plan on GitHub ↗</a></li><li><b>OpenStream</b><small>Mac app</small><span>Hold a key. Talk. Let go. Your words are typed at the cursor, and nothing leaves your Mac.</span><a href="/openstream/">See OpenStream →</a></li></ul><div class="sy"><a data-goatcounter-click="projects-cv" data-goatcounter-title="CV download" href="/assets/Abdulaziz-Zazai-CV.pdf" download aria-label="CV" title="CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm5 8v5.2l-2.2-2.2-1.4 1.4L12 19l4.6-4.6-1.4-1.4-2.2 2.2V10z"/></svg></a><a data-goatcounter-click="projects-github" data-goatcounter-title="GitHub" href="https://github.com/Zazai840" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a><a data-goatcounter-click="projects-linkedin" data-goatcounter-title="LinkedIn" href="https://www.linkedin.com/in/abdulaziz-zazai-809526244" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="4.6" r="2.4"/><rect x="2.8" y="8.8" width="4.4" height="12.4"/><path d="M10 8.8h4.2v1.8c.7-1.2 2.1-2.1 4.1-2.1 3.5 0 4.2 2.3 4.2 5.4v7.3h-4.4v-6.5c0-1.5-.1-2.8-1.8-2.8s-2 1.3-2 2.7v6.6H10z"/></svg></a><a data-goatcounter-click="projects-publication" data-goatcounter-title="Publication" href="https://doi.org/10.3390/electronics15215147" target="_blank" rel="noopener" aria-label="Publication" title="Publication"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7.2C9.6 6.2 7.7 5.7 5 5.6v12.6c2.7.1 4.6.6 6 1.6zM13 7.2c1.4-1 3.3-1.5 6-1.6v12.6c-2.7.1-4.6.6-6 1.6z"/></svg></a></div><a class="btn hop cta" data-goatcounter-click="projects-email" data-goatcounter-title="Email" href="mailto:contact@zazai.dev">Contact</a></div>
 </main>
-<nav class="tabs" aria-label="Main"><a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/story/">Story</a></nav>
-<script src="/theme.js"></script>
-<script src="/projects.js"></script>
+<script src="/space.js"></script>
 </body>
 </html>

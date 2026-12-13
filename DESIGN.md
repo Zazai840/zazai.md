@@ -59,7 +59,7 @@ components:
 - Unique, clear and playful; never corporate, salesy or sloppy. [A8, A9, A12]
 - Vast and quiet, with optimistic curiosity. [A6]
 - Lively everywhere: things move on their own. [A11]
-- Both light and dark, with a switch. [A13]
+- Both light and dark, with a switch. [A13] Home, Story and Projects are the exception: they are always night (see Departures).
 
 ## Colors
 - Light uses {colors.neutral} page, {colors.surface}, {colors.on-neutral} text and {colors.muted} secondary text; dark uses the `-dark` values. [A15]
@@ -88,10 +88,11 @@ components:
 
 ## Components
 - button-primary: solid {colors.primary} fill with {colors.on-primary} text; the one accent action on a screen. [A21, A16]
-- Get in touch is the button-primary, the one accent action, and opens mailto:contact@zazai.dev; there is no contact form. [A3, A16, A26, A30, from index.html]
+- Contact is the button-primary, the one accent action, and opens mailto:contact@zazai.dev; there is no contact form. [A3, A16, A26, A30, A46]
+- symbol-link: 48px tile in {colors.surface-dark} with an icon in {colors.on-neutral-dark}, {rounded.md} corners, 10px apart; each has an accessible name and a hover name. The row is CV, GitHub, LinkedIn, Publication, and sits above Contact on Home, Story and Projects. [A46]
 - field: filled with {colors.surface}, no border. [A21]
 - list-row: {spacing.row} tall. [A19]
-- tab-bar: bottom tabs on phones; it becomes the nav-bar, a top bar with links, from {spacing.nav-switch} wide. [A22, A24]
+- tab-bar: bottom tabs on phones; it becomes the nav-bar, a top bar with links, from {spacing.nav-switch} wide. [A22, A24] Home, Story and Projects use the top bar at every width (see Departures); OpenStream keeps the tab-bar.
 - The current tab or link is bold text, with no accent; tabs and links that are not current are muted. [A24, A35]
 - message: a dark box on light, a light box on dark. [A24]
 
@@ -102,17 +103,19 @@ components:
 - Every {motion.nudge-every} one link tilts and settles. [A40]
 - The astronaut breathes all the time: it floats over 7s, the torso swells every 3.2s, it blinks every 5.3s, the head tilts, the legs swing in turn, the left arm sways, the tether swings, the right arm waves every 7s and the visor glints every 7s. [A42]
 - Tapping the astronaut spins it once about its body centre in 900ms on {motion.spring} and sends up three hearts over 1.4s; a tap during a spin is ignored. The pointer cursor shows only for fine pointers. [A43, A44]
-- The astronaut stays hidden from assistive tech with no keyboard stop, and no other scene plays. [A45]
-- Story page bars: the top bar (wide) and the bottom tabs (phone) slide away on {motion.spring} over 320ms after 64px of scrolling down, and return on scrolling up or near the top; under reduced motion they cut. [A41]
-- Reduced motion: all movement stops, a tap on the astronaut does nothing, and stars keep fading. [A37, A43]
+- The astronaut stays hidden from assistive tech with no keyboard stop. [A45] Home has this one astronaut; the second astronaut that waved back from the background is removed.
+- Space scene: one canvas behind the text on Home, Story and Projects, drawn by hand-written WebGL (no library). The camera sits low on Home, climbs with Story scroll and looks back at the system on Projects; a page opened from another eases from where the last one left the camera. It holds still under reduced motion and, without WebGL, a drawn still sky stands in. [A46]
+- Story page bars: the top bar (wide, and on phones from the space redesign) and the bottom tabs (OpenStream phone) slide away on {motion.spring} over 320ms after 64px of scrolling down, and return on scrolling up or near the top; under reduced motion they cut. [A41]
+- Reduced motion: all movement stops, a tap on the astronaut does nothing, and the space scene is drawn once and holds still (on OpenStream, stars keep fading). [A37, A43]
 - No identical fade-in on every element: the spring pop-in on load is dropped and only the button hop stays. [A32]
 
 ## Focus
 - A thin ring: 2px, text colour {colors.on-neutral}, 3px gap. [A36]
 
 ## Pages
-- Home is Thumb under {spacing.nav-switch} wide (art up top, a 56px Get in touch button, GitHub, LinkedIn and CV icons) and Index from {spacing.nav-switch} (intro and Get in touch on the left, Elsewhere link rows on the right). [A33]
-- The light and dark switch sits top-right on phones and in the top bar on wide screens; it follows the device first, and a saved choice wins. [A38, A13]
+- Home is the name, one line ("I like building cool stuff."), the symbol row, then the 56px Contact button, over the space scene, with the astronaut to the right; the same layout at every width, text on the left from {spacing.nav-switch}. The role line, proof numbers and Elsewhere rows are gone. [A33, A46]
+- Story is a title, six dated lines and a last line, then the symbol row and Contact. Projects is a title, then OpenUse and OpenStream, each with tag, line and link, then the symbol row and Contact. [A46]
+- The light and dark switch (not on Home, Story or Projects) sits top-right on phones and in the top bar on wide screens; it follows the device first, and a saved choice wins. [A38, A13]
 - Project rows hold the app icon, the name and the kind. [A34]
 - OpenStream is rebuilt in the same system. [A39]
 
@@ -124,11 +127,18 @@ components:
 - Don't use placeholder names such as John Doe or Acme. [A32]
 - Don't make it look like a template or a plain grey page. [A7]
 
+## Departures the captain allowed
+The captain picked the Horizon space direction and the Tiles symbols on the planning card for the space redesign [A46]. These depart from rules above; where they conflict, this list wins for Home, Story and Projects.
+- Always night: the three pages ignore the light and dark switch (no switch on them) and use the dark colours. OpenStream still has both.
+- Top bar at every width on those pages, instead of bottom tabs on phones.
+- Filled tiles for the four symbol links, though space alone separates items. [A20]
+- Story has six dated lines, not twelve chapters; Home no longer has the role line, proof numbers or Elsewhere rows.
+- A moving 3D background where DESIGN.md left Background open; the pages are no longer plain, light-theme-first.
+- The button reads Contact, not Get in touch.
+
 ## Open
 - Message box colours and corners
 - Corners on fields
 - Shadows outside item separation
-- Background (being planned separately)
 - Whether the Contact tab stays beside Get in touch
-- Icons and imagery
 - Voice
