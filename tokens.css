@@ -36,7 +36,6 @@ h2{font-size:28px;font-weight:700;line-height:1.15}
 :focus-visible{outline:2px solid var(--on-neutral);outline-offset:3px}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:inherit;font-weight:600;font-size:15px;background:var(--primary);color:var(--on-primary);padding:14px 22px;border-radius:var(--rounded);min-height:48px;border:0}
-.tl{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;font-size:15px}
 
 /* Navigation: bottom tabs on phones, a top bar from 768 px. The current page is bold, the rest muted. */
 .tabs{position:sticky;bottom:0;margin-top:auto;z-index:3;display:flex;justify-content:space-around;background:var(--neutral);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
@@ -55,16 +54,16 @@ h2{font-size:28px;font-weight:700;line-height:1.15}
 }
 
 /* Motion: presses dip and spring back; one link tilts every 4 s (nudge). The dip uses `scale`, a property of its own, so the hop and nudge transforms never override it. */
-.btn,.tabs a,.bar nav a,.tbtn,.tl,.rows a,.icons a,.prow .head{transition:scale 320ms var(--spring)}
-.btn:active,.tabs a:active,.bar nav a:active,.tbtn:active,.tl:active,.rows a:active,.icons a:active,.prow .head:active{scale:.97;transition-duration:120ms}
+.btn,.tabs a,.bar nav a,.tbtn,.sy a{transition:scale 320ms var(--spring)}
+.btn:active,.tabs a:active,.bar nav a:active,.tbtn:active,.sy a:active{scale:.97;transition-duration:120ms}
 .hop{animation:hop 4s var(--spring) 1.2s infinite}
 @keyframes hop{0%,82%,100%{transform:none}88%{transform:translateY(-8px) rotate(-2deg)}94%{transform:translateY(0) rotate(1deg)}}
 .nudge{animation:nudge 700ms var(--spring)}
 @keyframes nudge{30%{transform:rotate(-4deg) translateY(-3px)}60%{transform:rotate(2deg)}}
 
-/* Reduced motion: all movement stops; stars keep fading. */
+/* Reduced motion: all movement stops; stars keep fading (OpenStream; the space pages hold still). */
 @media (prefers-reduced-motion:reduce){
   .hop,.nudge{animation:none}
-  .btn,.tabs a,.bar nav a,.tbtn,.tl,.rows a,.icons a,.prow .head{transition:none}
-  .btn:active,.tabs a:active,.bar nav a:active,.tbtn:active,.tl:active,.rows a:active,.icons a:active,.prow .head:active{scale:none}
+  .btn,.tabs a,.bar nav a,.tbtn,.sy a{transition:none}
+  .btn:active,.tabs a:active,.bar nav a:active,.tbtn:active,.sy a:active{scale:none}
 }

@@ -42,7 +42,7 @@
   var HP = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n';
   // Stars: a = position + size, c = tint. Twinkle by time t; the point size shrinks with distance.
   var VS_S = 'attribute vec4 a;attribute vec3 c;uniform mat4 vp;uniform float sc,t;varying vec3 vc;void main(){vec4 p=vp*vec4(a.xyz,1.);gl_Position=p;float s=a.w*sc/max(p.w,.001);gl_PointSize=clamp(s,1.5,96.);vc=c*min(1.,s*.55)*(.72+.28*sin(t*1.7+a.x*12.9+a.y*7.3+a.z*3.1));}';
-  var FS_S = HP + 'varying vec3 vc;void main(){vec2 d=gl_PointCoord-.5;float r=dot(d,d)*4.;gl_FragColor=vec4(vc*(exp(-r*6.)+.35*exp(-r*1.6)*(1.-r)),0.);}';
+  var FS_S = HP + 'varying vec3 vc;void main(){vec2 d=gl_PointCoord-.5;float r=dot(d,d)*4.;vec3 s=min(vc*(exp(-r*6.)+.35*exp(-r*1.6)*(1.-r)),1.);gl_FragColor=vec4(s,max(s.r,max(s.g,s.b)));}';
   // Planets: a lit sphere with banded noise, drawn on a camera-facing square so no mesh is needed.
   var VS_P = 'attribute vec2 q;uniform vec2 ctr,rad;varying vec2 v;void main(){v=q*1.7;gl_Position=vec4(ctr+v*rad,0.,1.);}';
   var FS_P = HP + 'varying vec2 v;uniform vec3 L,ca,cb,gl;uniform float rot,bd,em,al;' +
@@ -52,7 +52,7 @@
     'if(r2<1.){vec3 N=vec3(v,sqrt(1.-r2));float lo=atan(N.x,N.z)+rot;float b=n(vec2(lo*2.2,N.y*bd)+1.6*n(vec2(lo*3.1+4.,N.y*4.+2.)));' +
     'vec3 base=mix(ca,cb,smoothstep(.28,.72,b));float d=max(dot(N,L),0.);float rim=pow(1.-N.z,2.5);' +
     'col=base*(.09+.91*d)+gl*rim*(.16+.7*d);col=mix(col,base*(.75+.5*N.z)+gl*.25,em);a=smoothstep(1.,.965,r2);}' +
-    'float ha=exp(-max(r-1.,0.)*(7.-em*3.5))*(.28+em*.75)*(1.-a)*smoothstep(1.7,1.15,r);gl_FragColor=vec4(col*a+gl*ha,a)*al;}';
+    'float ha=exp(-max(r-1.,0.)*(7.-em*3.5))*(.28+em*.75)*(1.-a)*smoothstep(1.7,1.15,r);vec3 rgb=min(col*a+gl*ha,1.);gl_FragColor=vec4(rgb,max(a,max(rgb.r,max(rgb.g,rgb.b))))*al;}';
 
   function shader(t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
   function program(v, f, names) {
@@ -64,7 +64,7 @@
   var aA = gl.getAttribLocation(PS.p, 'a'), aC = gl.getAttribLocation(PS.p, 'c'), aQ = gl.getAttribLocation(PP.p, 'q');
 
   var quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  // Premultiplied blend: stars write alpha 0 so they add light; planets write real alpha.
+  // Premultiplied blend: every fragment writes alpha >= its largest colour channel, the only values the spec defines for a premultiplied canvas.
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
 
   var r = rnd(11), N = 2600, arr = new Float32Array(N * 7), TINT = [[1, 1, 1], [.78, .85, 1], [.66, .9, 1], [1, .9, .74], [.85, .8, 1]], i, c;

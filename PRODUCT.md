@@ -9,7 +9,7 @@
 
 ## Product Purpose
 - The one thing a visitor should do before leaving is get in touch. [A3]
-- Get in touch opens a mailto link to contact@zazai.dev. [A26, from index.html]
+- Contact opens a mailto link to contact@zazai.dev. [A26, from index.html]
 
 ## Brand Commitments
 - It feels unique, clear and playful. [A8, A12]

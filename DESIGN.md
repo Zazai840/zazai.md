@@ -127,8 +127,8 @@ components:
 - Don't use placeholder names such as John Doe or Acme. [A32]
 - Don't make it look like a template or a plain grey page. [A7]
 
-## Departures the captain allowed
-The captain picked the Horizon space direction and the Tiles symbols on the planning card for the space redesign [A46]. These depart from rules above; where they conflict, this list wins for Home, Story and Projects.
+## Departures the owner allowed
+The owner picked the Horizon space direction and the Tiles symbols for the space redesign [A46]. These depart from rules above; where they conflict, this list wins for Home, Story and Projects.
 - Always night: the three pages ignore the light and dark switch (no switch on them) and use the dark colours. OpenStream still has both.
 - Top bar at every width on those pages, instead of bottom tabs on phones.
 - Filled tiles for the four symbol links, though space alone separates items. [A20]
@@ -140,5 +140,5 @@ The captain picked the Horizon space direction and the Tiles symbols on the plan
 - Message box colours and corners
 - Corners on fields
 - Shadows outside item separation
-- Whether the Contact tab stays beside Get in touch
+- Whether a Contact tab is needed beside the Contact button
 - Voice
