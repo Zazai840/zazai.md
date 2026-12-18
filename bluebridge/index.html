@@ -12,6 +12,13 @@
 <link rel="preload" href="assets/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/art/room.webp" as="image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bluebridge">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,7 +26,7 @@
 <section class="stage" data-stage data-beat="0" aria-label="A doctor's waiting room">
   <header class="hd">
     <span class="wm">Bluebridge</span>
-    <button type="button" class="hd-b" data-skip>Join the waitlist</button>
+    <button type="button" class="hd-b" data-how aria-controls="bb-more">How it works</button>
   </header>
   <div class="top"><h1 data-h>Your next patient could fit a trial.</h1><p data-d>Bluebridge tells you before they sit down.</p></div>
   <div class="pic" data-pic>
@@ -30,48 +37,49 @@
   <div class="bub" data-bub hidden></div>
   <div class="sky" data-sky></div>
   <p class="cap"><i>Fig. 1</i> <span data-k>n = 13, waiting. Tap anyone.</span></p>
-  <div class="low" data-p="0"><button type="button" class="btn" data-find>Show me who</button></div>
-  <div class="low" data-p="1">
-    <ol class="steps"><li>Trial team lists the study</li><li>You check the match</li><li>Your patient decides</li></ol>
-    <form class="wl" data-form novalidate>
-      <label for="bb-mail">Hear first when practices can join</label>
-      <div class="f"><input id="bb-mail" type="email" autocomplete="email" inputmode="email" placeholder="Email address" data-email><button type="submit" class="btn">Join</button></div>
-      <p class="err" id="bb-mail-err" role="alert" hidden>That email looks unfinished.</p>
-    </form>
-  </div>
-  <div class="low" data-p="2"><div class="roles" role="group" aria-labelledby="bb-role-q"><p id="bb-role-q">Send it as</p></div></div>
-  <div class="low fin" data-p="3"><b>You’re on the list.</b><span>We’ll email you when Bluebridge is ready for practices.</span></div>
+  <div class="scrim" data-scrim></div>
+  <aside class="tray" data-tray aria-label="Bluebridge">
+    <button type="button" class="grab" data-grab aria-expanded="false" aria-controls="bb-more" aria-label="How it works and questions"><i></i></button>
+    <div class="tray-in" data-tray-in>
+      <div class="peek" data-peek>
+        <div class="low" data-p="0"><button type="button" class="btn" data-find>Show me who</button></div>
+        <div class="low" data-p="1">
+          <ol class="steps"><li>Trial team lists the study</li><li>You check the match</li><li>Your patient decides</li></ol>
+          <form class="wl" data-form novalidate>
+            <label for="bb-mail">Hear first when practices can join</label>
+            <div class="f"><input id="bb-mail" type="email" autocomplete="email" inputmode="email" enterkeyhint="go" placeholder="Email address" data-email><button type="submit" class="btn">Join</button></div>
+            <p class="err" id="bb-mail-err" role="alert" hidden>That email looks unfinished.</p>
+          </form>
+        </div>
+        <div class="low" data-p="2"><div class="roles" role="group" aria-labelledby="bb-role-q"><p id="bb-role-q">Send it as</p></div></div>
+        <div class="low fin" data-p="3"><b>You’re on the list.</b><span>We’ll email you when Bluebridge is ready for practices.</span></div>
+      </div>
+      <div class="more" id="bb-more">
+        <section aria-labelledby="how">
+          <h2 id="how">How it works</h2>
+          <ol class="how">
+            <li><p><b>Trial team lists the study.</b> They set out who the study needs.</p></li>
+            <li><p><b>You check the match.</b> Before the appointment, you see that your patient could fit.</p></li>
+            <li><p><b>Your patient decides.</b> The invitation comes from you. The choice is theirs.</p></li>
+          </ol>
+        </section>
+        <section aria-labelledby="faq">
+          <h2 id="faq">Questions</h2>
+          <details><summary>Who sees patient records?</summary><p>Only you. Trial teams never see them.</p></details>
+          <details><summary>Can I use it today?</summary><p>Not yet. Bluebridge is in development.</p></details>
+          <details><summary>Who is the list for?</summary><p>GPs and practices first, then trial teams, patients, and people who want to back it.</p></details>
+          <details><summary>What do I get by joining?</summary><p>One email, when Bluebridge is ready for practices.</p></details>
+        </section>
+        <button type="button" class="btn join" data-join>Join the waitlist</button>
+        <p class="priv">We use your email for one thing: telling you when Bluebridge is ready.</p>
+        <footer class="ft"><span class="wm">Bluebridge</span><span>In development.</span></footer>
+      </div>
+    </div>
+  </aside>
 </section>
 <p class="sr" aria-live="polite" data-live></p>
-
-<div class="more">
-  <section aria-labelledby="how">
-    <h2 id="how">How it works</h2>
-    <ol class="how">
-      <li><p><b>Trial team lists the study.</b> They set out who the study needs.</p></li>
-      <li><p><b>You check the match.</b> Before the appointment, you see that your patient could fit.</p></li>
-      <li><p><b>Your patient decides.</b> The invitation comes from you. The choice is theirs.</p></li>
-    </ol>
-  </section>
-  <section aria-labelledby="faq">
-    <h2 id="faq">Questions</h2>
-    <details><summary>Who sees patient records?</summary><p>Only you. Trial teams never see them.</p></details>
-    <details><summary>Can I use it today?</summary><p>Not yet. Bluebridge is in development.</p></details>
-    <details><summary>Who is the list for?</summary><p>GPs and practices first, then trial teams, patients, and people who want to back it.</p></details>
-    <details><summary>What do I get by joining?</summary><p>One email, when Bluebridge is ready for practices.</p></details>
-  </section>
-  <section aria-labelledby="join">
-    <h2 id="join">Join the waitlist</h2>
-    <form class="wl" data-form2 novalidate>
-      <label for="bb-mail2">Hear first when practices can join</label>
-      <div class="f"><input id="bb-mail2" type="email" autocomplete="email" inputmode="email" placeholder="Email address" data-email2><button type="submit" class="btn">Join</button></div>
-      <p class="err" id="bb-mail2-err" role="alert" hidden>That email looks unfinished.</p>
-    </form>
-    <p class="priv">We use your email for one thing: telling you when Bluebridge is ready.</p>
-  </section>
-</div>
 </main>
-<footer class="ft"><span class="wm">Bluebridge</span><span>In development.</span></footer>
 <script src="main.js"></script>
+<script src="tray.js"></script>
 </body>
 </html>
