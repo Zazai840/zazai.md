@@ -137,6 +137,9 @@ button:active{transform:scale(.97)}
 @container (max-width:350px){.cap{font-size:14px}.top h1{font-size:28px}.top p{font-size:16px}.steps{font-size:13.5px}.f input{padding:0 4px 0 10px;font-size:15px}.f .btn{font-size:14.5px;padding:6px 11px}}
 
 /* Below the room */
+/* Hidden until opened: the keyboard lift raises the docked tray, which would show this under the email field. The delay lets it stay while the tray closes. */
+.more{visibility:hidden;transition:visibility 0s .42s}
+.open .more{visibility:visible;transition-delay:0s}
 .more{padding:24px 0 calc(8px + var(--sb));border-top:1px solid var(--line)}
 .more section+section{margin-top:32px}
 .more h2{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.08;letter-spacing:-.02em;color:var(--ink);margin:0 0 14px}

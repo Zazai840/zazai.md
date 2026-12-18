@@ -1,0 +1,12 @@
+{
+  "name": "bluebridge-landing",
+  "private": true,
+  "description": "Static landing page for Bluebridge, with a stand-in waitlist.",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node tests/journey.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.59.1"
+  }
+}
