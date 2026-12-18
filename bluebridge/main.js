@@ -118,7 +118,7 @@
   }
   // The Halo is drawn only once the letter has reached her.
   function halo(play) {
-    var b = BOX.maya, x = b[0] + b[2] / 2, y = b[1] + b[3] / 2 + 6, R = 250, g = document.createElement("i");
+    var b = BOX.maya, x = b[0] + b[2] / 2, y = b[1] + b[3] / 2 + 6, R = 210, g = document.createElement("i");
     g.className = "gl halo";
     g.style.cssText = "left:" + pct(x - R, W) + ";top:" + pct(y - R, H) + ";width:" + pct(2 * R, W);
     fx.appendChild(g);
@@ -185,7 +185,8 @@
   });
 
   $("[data-find]").onclick = function () { go(1); };
-  $("[data-skip]").onclick = function () { if (S.beat !== 1) go(1); $("[data-email]").focus({ preventScroll: true }); };
+  // "Join the waitlist" at the foot of the open tray: tray.js closes the tray, this moves to the email step.
+  $("[data-join]").addEventListener("click", function () { if (S.beat !== 1) go(1); $("[data-email]").focus({ preventScroll: true }); });
 
   // Stand-in waitlist: it checks the email and saves and sends nothing.
   // Connect a form service here when real sign-ups are approved: save the email on Join,
@@ -204,14 +205,10 @@
     input.addEventListener("input", function () { err.hidden = true; });
   }
   check($("[data-form]"), $("[data-email]"), function () { go(2); });
-  check($("[data-form2]"), $("[data-email2]"), function () {
-    $("[data-email]").value = $("[data-email2]").value;
-    go(2);
-    stage.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
-  });
-
   function size() { stage.classList.toggle("wide", stage.clientWidth >= 940); place(); }
   new ResizeObserver(size).observe(stage);
   if (document.fonts) document.fonts.ready.then(place);
   go(0);
+  // The page works without its service worker (it only adds offline use), so a failed registration is not shown.
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
