@@ -56,85 +56,85 @@ components:
 ---
 
 ## Overview
-- Unique, clear and playful; never corporate, salesy or sloppy. [A8, A9, A12]
-- Vast and quiet, with optimistic curiosity. [A6]
-- Lively everywhere: things move on their own. [A11]
-- Both light and dark, with a switch. [A13] Home, Story and Projects are the exception: they are always night (see Departures).
+- Keep the site unique, clear and playful. Avoid a corporate, salesy or sloppy style. [A8, A9, A12]
+- Make the site feel vast and quiet, with optimistic curiosity. [A6]
+- Keep the site lively. Things move on their own. [A11]
+- Support light and dark themes with a switch. [A13] Home, Story and Projects are exceptions. They always use the night theme (see Departures).
 
 ## Colors
-- Light uses {colors.neutral} page, {colors.surface}, {colors.on-neutral} text and {colors.muted} secondary text; dark uses the `-dark` values. [A15]
-- The accent is nebula teal: {colors.primary} in light, {colors.primary-dark} in dark, with {colors.on-primary} / {colors.on-primary-dark} text on it. [A31, A15]
-- The accent covers one action per screen and nothing else. [A16]
-- Success, warning and danger use {colors.success}, {colors.warning}, {colors.danger} in light and their `-dark` values in dark. [A15]
-- Never a purple-to-blue gradient. [A32]
+- In the light theme, use {colors.neutral} for the page, {colors.surface}, {colors.on-neutral} for text and {colors.muted} for secondary text. In the dark theme, use the `-dark` values. [A15]
+- Use nebula teal for the accent: {colors.primary} in light mode and {colors.primary-dark} in dark mode. Put {colors.on-primary} / {colors.on-primary-dark} text on the accent. [A31, A15]
+- Use the accent for one action on each screen. Do not use it elsewhere. [A16]
+- In light mode, use {colors.success}, {colors.warning} and {colors.danger} for success, warning and danger. In dark mode, use their `-dark` values. [A15]
+- Do not use a purple-to-blue gradient. [A32]
 
 ## Typography
-- Unbounded for everything: headings, body and numbers. [A14]
-- Main heading {typography.display}: 56px, weight 700. Body {typography.body}: 17px. [A17]
-- Never a default font such as Inter or Roboto. [A7, A32]
+- Use Unbounded for headings, body text and numbers. [A14]
+- Set the main heading {typography.display} to 56px at weight 700. Set body text {typography.body} to 17px. [A17]
+- Do not use a default font such as Inter or Roboto. [A7, A32]
 
 ## Layout
-- Airy: list rows are {spacing.row} tall with {spacing.gap} between them. [A19]
-- Pages keep {spacing.gutter} from the screen edge. [A24]
-- Space alone separates things: no lines, fills or shadows between items. [A20]
-- Never three equal cards in a row with icons or emoji. [A32]
+- Keep the layout airy. Make list rows {spacing.row} tall, with {spacing.gap} between them. [A19]
+- Keep pages {spacing.gutter} from the screen edge. [A24]
+- Separate items with space alone. Do not add lines, fills or shadows between them. [A20]
+- Do not place three equal cards with icons or emoji in one row. [A32]
 
 ## Elevation & Depth
-- No shadows between items. [A20]
-- No frosted glass panels everywhere. [A32]
+- Do not add shadows between items. [A20]
+- Do not cover every surface with frosted glass panels. [A32]
 
 ## Shapes
-- Soft corners: {rounded.md} on buttons and rows. [A18]
+- Use soft corners: {rounded.md} on buttons and rows. [A18]
 
 ## Components
-- button-primary: solid {colors.primary} fill with {colors.on-primary} text; the one accent action on a screen. [A21, A16]
-- Contact is the button-primary, the one accent action, and opens mailto:contact@zazai.dev; there is no contact form. [A3, A16, A26, A30, A46]
-- symbol-link: 48px tile in {colors.surface-dark} with an icon in {colors.on-neutral-dark}, {rounded.md} corners, 10px apart; each has an accessible name and a hover name. The row is CV, GitHub, LinkedIn, Publication, and sits above Contact on Home, Story and Projects. [A46]
-- field: filled with {colors.surface}, no border. [A21]
-- list-row: {spacing.row} tall. [A19]
-- tab-bar: bottom tabs on phones; it becomes the nav-bar, a top bar with links, from {spacing.nav-switch} wide. [A22, A24] Home, Story and Projects use the top bar at every width (see Departures); OpenStream keeps the tab-bar.
-- The current tab or link is bold text, with no accent; tabs and links that are not current are muted. [A24, A35]
-- message: a dark box on light, a light box on dark. [A24]
+- Style button-primary with a solid {colors.primary} fill and {colors.on-primary} text. It is the screen's one accent action. [A21, A16]
+- Contact is the button-primary and the screen's one accent action. It opens mailto:contact@zazai.dev. There is no contact form. [A3, A16, A26, A30, A46]
+- Style symbol-link as a 48px tile in {colors.surface-dark}, with an icon in {colors.on-neutral-dark}, {rounded.md} corners and 10px between tiles. Give each tile an accessible name and a hover name. Place CV, GitHub, LinkedIn and Publication above Contact on Home, Story and Projects. [A46]
+- Fill field with {colors.surface} and do not add a border. [A21]
+- Set list-row to {spacing.row} tall. [A19]
+- On phones, place tab-bar at the bottom. From {spacing.nav-switch} wide, change it to nav-bar, a top bar with links. [A22, A24] Home, Story and Projects use the top bar at every width (see Departures). OpenStream keeps the tab-bar.
+- Show the current tab or link in bold, without an accent. Show inactive tabs and links in muted text. [A24, A35]
+- In light mode, make message a dark box. In dark mode, make it a light box. [A24]
 
 ## Motion
-- Spring: movement uses {motion.spring}, which overshoots a little. [A29]
-- The main button hops 8px with a slight tilt every {motion.hop-every}. [A29]
-- Pressed items dip to {motion.press-scale} and spring back. [A40]
-- Every {motion.nudge-every} one link tilts and settles. [A40]
-- The astronaut breathes all the time: it floats over 7s, the torso swells every 3.2s, it blinks every 5.3s, the head tilts, the legs swing in turn, the left arm sways, the tether swings, the right arm waves every 7s and the visor glints every 7s. [A42]
-- Tapping the astronaut spins it once about its body centre in 900ms on {motion.spring} and sends up three hearts over 1.4s; a tap during a spin is ignored. The pointer cursor shows only for fine pointers. [A43, A44]
-- The astronaut stays hidden from assistive tech with no keyboard stop. [A45] Home has this one astronaut; the second astronaut that waved back from the background is removed.
-- Space scene: one canvas behind the text on Home, Story and Projects, drawn by hand-written WebGL (no library). The camera sits low on Home, climbs with Story scroll and looks back at the system on Projects; a page opened from another eases from where the last one left the camera. It holds still under reduced motion and, without WebGL, a drawn still sky stands in. [A46]
-- Story page bars: the top bar (wide, and on phones from the space redesign) and the bottom tabs (OpenStream phone) slide away on {motion.spring} over 320ms after 64px of scrolling down, and return on scrolling up or near the top; under reduced motion they cut. [A41]
-- Reduced motion: all movement stops, a tap on the astronaut does nothing, and the space scene is drawn once and holds still (on OpenStream, stars keep fading). [A37, A43]
-- No identical fade-in on every element: the spring pop-in on load is dropped and only the button hop stays. [A32]
+- Use {motion.spring} for movement. It overshoots a little. [A29]
+- Make the main button hop 8px and tilt slightly every {motion.hop-every}. [A29]
+- Make pressed items dip to {motion.press-scale}, then spring back. [A40]
+- Every {motion.nudge-every}, tilt one link and let it settle. [A40]
+- Keep the astronaut breathing. It floats over 7s. Its torso swells every 3.2s, and it blinks every 5.3s. Its head tilts, its legs swing in turn, its left arm sways and its tether swings. Its right arm waves every 7s, and its visor glints every 7s. [A42]
+- When tapped, spin the astronaut once about its body centre in 900ms on {motion.spring}. Send up three hearts over 1.4s. Ignore taps during a spin. Show the pointer cursor only for fine pointers. [A43, A44]
+- Hide the astronaut from assistive tech and do not make it a keyboard stop. [A45] Keep this one astronaut on Home. Remove the second astronaut that waved back from the background.
+- Draw one canvas behind the text on Home, Story and Projects with hand-written WebGL and no library. The camera sits low on Home, climbs as you scroll Story and looks back at the system on Projects. When you open one page from another, move the camera from its last position. Keep the scene still under reduced motion. Without WebGL, show a still drawing of the sky. [A46]
+- On Story, slide the top bar away after 64px of downward scrolling. On OpenStream phones, slide the bottom tabs away after the same distance. Return either bar when the visitor scrolls up or nears the top. Use {motion.spring} over 320ms. Cut the motion under reduced motion. [A41]
+- Under reduced motion, stop all movement. Do nothing when the visitor taps the astronaut. Draw the space scene once and keep it still. On OpenStream, stars keep fading. [A37, A43]
+- Do not use the same fade-in on every element. The spring pop-in on load is removed. Only the button hop remains. [A32]
 
 ## Focus
-- A thin ring: 2px, text colour {colors.on-neutral}, 3px gap. [A36]
+- Use a thin ring: 2px, text colour {colors.on-neutral}, 3px gap. [A36]
 
 ## Pages
-- Home is the name, one line ("I like building cool stuff."), the symbol row, then the 56px Contact button, over the space scene, with the astronaut to the right; the same layout at every width, text on the left from {spacing.nav-switch}. The role line, proof numbers and Elsewhere rows are gone. [A33, A46]
-- Story is a title, six dated lines and a last line, then the symbol row and Contact. Projects is a title, then OpenUse and OpenStream, each with tag, line and link, then the symbol row and Contact. [A46]
-- The light and dark switch (not on Home, Story or Projects) sits top-right on phones and in the top bar on wide screens; it follows the device first, and a saved choice wins. [A38, A13]
-- Project rows hold the app icon, the name and the kind. [A34]
-- OpenStream is rebuilt in the same system. [A39]
+- Home shows the name, one line ("I like building cool stuff."), the symbol row and the 56px Contact button over the space scene. Put the astronaut to the right. Keep this layout at every width, with text on the left from {spacing.nav-switch}. Remove the role line, proof numbers and Elsewhere rows. [A33, A46]
+- Story shows a title, six dated lines and a last line, followed by the symbol row and Contact. Projects shows a title, then OpenUse and OpenStream, each with a tag, line and link. Add the symbol row and Contact after them. [A46]
+- On pages other than Home, Story and Projects, place the light and dark switch at the top right on phones and in the top bar on wide screens. Follow the device theme first, then use a saved choice when one exists. Do not show the switch on Home, Story or Projects. [A38, A13]
+- Show the app icon, name and kind in each project row. [A34]
+- Rebuild OpenStream in the same system. [A39]
 
 ## Do's and Don'ts
-- Don't add a second route to the same place. [A26]
-- Don't use stock or AI-generated pictures. [A32]
-- Don't write vague hype lines such as "Unlock your potential". [A32]
-- Don't put a tiny uppercase label over every heading. [A32]
-- Don't use placeholder names such as John Doe or Acme. [A32]
-- Don't make it look like a template or a plain grey page. [A7]
+- Do not add a second route to the same place. [A26]
+- Do not use stock or AI-generated pictures. [A32]
+- Do not write vague hype lines such as "Unlock your potential". [A32]
+- Do not put a tiny uppercase label over every heading. [A32]
+- Do not use placeholder names such as John Doe or Acme. [A32]
+- Do not make the site look like a template or a plain grey page. [A7]
 
 ## Departures the owner allowed
-The owner picked the Horizon space direction and the Tiles symbols for the space redesign [A46]. These depart from rules above; where they conflict, this list wins for Home, Story and Projects.
-- Always night: the three pages ignore the light and dark switch (no switch on them) and use the dark colours. OpenStream still has both.
-- Top bar at every width on those pages, instead of bottom tabs on phones.
-- Filled tiles for the four symbol links, though space alone separates items. [A20]
-- Story has six dated lines, not twelve chapters; Home no longer has the role line, proof numbers or Elsewhere rows.
-- A moving 3D background where DESIGN.md left Background open; the pages are no longer plain, light-theme-first.
-- The button reads Contact, not Get in touch.
+The owner chose the Horizon space direction and Tiles symbols for the space redesign [A46]. These choices override conflicting rules above for Home, Story and Projects.
+- Always use the night theme on these three pages. They ignore the light and dark switch and use the dark colours. OpenStream still supports both themes.
+- Use the top bar at every width on those pages instead of bottom tabs on phones.
+- Use filled tiles for the four symbol links, while keeping space as the only item separator. [A20]
+- Story has six dated lines, not twelve chapters. Home no longer has the role line, proof numbers or Elsewhere rows.
+- Use a moving 3D background where DESIGN.md left Background open. These pages are no longer plain or light-theme-first.
+- Label the button Contact, not Get in touch.
 
 ## Open
 - Message box colours and corners
